@@ -1,0 +1,615 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\G}{\mathfrak{G}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spanC}{span_{\C}}
+
+\title[Non-Gaussian Bifurcation Branches Above Strichartz Thresholds]{%
+Non-Gaussian Bifurcation Branches and Chiral Pattern Selection\\
+Above the Schr\"odinger Strichartz Thresholds in Dimensions $1 \le d \le 4$}
+
+\author{Rafa{\l} Wrona}
+\address{Independent researcher}
+\date{28 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Gon\c{c}alves, Negro and Oliveira e Silva determined, for each dimension $1 \le d \le 5$,
+a sharp threshold $\rho_d$ such that Gaussians are quadratically stable local maximizers
+of the mixed-norm Schr\"odinger Strichartz quotient $S_{d,q,r}(f)/\norm{f}_2$ for
+$2 < r < \rho_d$, and cease to be local maximizers for $r > \rho_d$.
+At the thresholds $r = \rho_d$ for $1 \le d \le 4$, Gaussians remain strict local
+maximizers with quartic stability (established for $d=1,2$ by the author and for
+$1 \le d \le 4$ by F.~D.~Fei).
+
+In this paper we determine the local variational landscape immediately above the
+thresholds, $r = \rho_d + \delta$ with $\delta > 0$ small, for all four dimensions
+$d \in \{1,2,3,4\}$.
+In dimensions $d = 1, 3, 4$, where the threshold kernel is one-dimensional (level $3$ in
+$d=1$ and radial level $4$ in $d=3,4$), a supercritical pitchfork bifurcation produces a
+unique (modulo symmetries) non-Gaussian branch of strict local maximizers of amplitude
+$\sim \sqrt{\delta}$ and quotient gain $\sim \delta^2$, with exact leading coefficients
+computed in closed algebraic form.
+In dimension $d = 2$ ($\rho_2 = 6$), where the kernel is two-dimensional complex
+(level $3$, angular momenta $m = \pm 1$), equivariant bifurcation under $U(1) \times O(2)$
+is governed by the exact reduced quartic form
+$D_{\mathrm{eff}}(c_1,c_2) = \frac{43}{342}(|c_1|^2+|c_2|^2)^2 + \frac{461}{2565}|c_1^2+c_2^2|^2$.
+Because the anisotropy coefficient $B = \frac{461}{2565}$ is strictly positive, the
+bifurcation exhibits \emph{chiral pattern selection}: the rotating (chiral) branch
+$c_1^2 + c_2^2 = 0$ ($m = \pm 1$) is a strict local maximizer modulo symmetries with
+amplitude $\sqrt{\frac{57}{86}\delta} + o(\sqrt{\delta})$ and $q$th-power gain
+$\frac{19}{344}\delta^2 + o(\delta^2)$, whereas the standing-wave branch
+($c_1,c_2 \in \R$) is a saddle point, unstable in the chiral symmetry-breaking direction,
+with strictly smaller gain $\frac{285}{12536}\delta^2 + o(\delta^2)$.
+For $d = 2, 3, 4$, where $q(\rho_d) \in (2,3]$ precludes $C^4$ regularity on $L^2(\R^d)$,
+we combine $C^2$ Lyapunov--Schmidt reduction on the positive-definite complement with a
+uniform good/bad time decomposition.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background and thresholds}
+Let $\mathcal{T} f(t,\cdot) = e^{it\Delta/2}f$ denote the free Schr\"odinger propagator
+on $\R^d$, and let $(q,r)$ be a Schr\"odinger-admissible pair:
+\[
+  \frac{2}{q} + \frac{d}{r} = \frac{d}{2}, \qquad 2 < r < \frac{2d}{(d-2)_+},
+\]
+so that $q = q_d(r) = \frac{4r}{d(r-2)}$. Define the mixed-norm Strichartz functional
+\[
+  S_{d,q,r}(f) = \norm{\mathcal{T} f}_{L^q_t(\R; L^r_x(\R^d))},
+\]
+and let $\G_d = \{ c\,e^{-a|x|^2 + b\cdot x} : c \in \C\setminus\{0\},\; \Re a > 0,\; b \in \C^d \}$
+be the $(2d+4)$-dimensional real manifold of centred and modulated Gaussians, generated
+from the normalized standard Gaussian $\psi_0(y) = \pi^{-d/4}e^{-|y|^2/2}$ by the
+conformal symmetries of the Schr\"odinger equation.
+For $f \in L^2(\R^d)\setminus\{0\}$, define the dimensionless $q$th-power deficit
+\begin{equation}\label{eq:deficit}
+  \mathcal{D}_{d,r}(f)
+  = 1 - \left(\frac{S_{d,q_d(r),r}(f)/\norm{f}_2}{S_{d,q_d(r),r}(\psi_0)/\norm{\psi_0}_2}\right)^{q_d(r)},
+\end{equation}
+which is invariant under $\G_d$-symmetries, complex conjugation, and oscillator rotations
+$R_\theta$ (Section~\ref{sec:framework}). Maximizing $S_{d,q,r}(f)/\norm{f}_2$ is
+equivalent to minimizing $\mathcal{D}_{d,r}(f)$, and a non-Gaussian maximizer has
+$\mathcal{D}_{d,r}(f) < 0$.
+
+Gaussians are critical points of $\mathcal{D}_{d,r}$ for every admissible pair
+\cite{ChristQuilodran,GNO} and are global maximizers at the diagonal pairs
+$(d,q,r) = (1,6,6), (2,4,4)$ \cite{Foschi,HZ}. In a landmark paper, Gon\c{c}alves, Negro
+and Oliveira e Silva \cite{GNO} diagonalized the Hessian of $\mathcal{D}_{d,r}$ at
+$\psi_0$ in the harmonic oscillator eigenbasis via the lens transform (building on
+\cite{Gon,GN}) and identified, for each $1 \le d \le 5$, a sharp threshold
+\[
+  \rho_1 = 10, \qquad \rho_2 = 6, \qquad \rho_3 = 4\sqrt{7}-6, \qquad
+  \rho_4 = 2\sqrt{15}-4, \qquad \rho_5 = \frac{10}{3},
+\]
+such that Gaussians are quadratically stable local maximizers for $2 < r < \rho_d$ and
+fail to be local maximizers for $r > \rho_d$.
+
+At the critical thresholds $r = \rho_d$, the Hessian acquires an additional finite-dimensional
+kernel $\mathcal{K}_d \perp T_{\psi_0}\G_d$:
+\begin{itemize}
+  \item $d=1$ ($\rho_1 = 10$, $q_1 = 5$): $\mathcal{K}_1 = \spanC\{\psi_3\}$ (oscillator level $3$);
+  \item $d=2$ ($\rho_2 = 6$, $q_2 = 3$): $\mathcal{K}_2 = \spanC\{e_{1,1}, e_{1,-1}\}$ (level $3$, angular momenta $m = \pm 1$);
+  \item $d=3$ ($\rho_3 = 4\sqrt{7}-6$, $q_3 = \frac{16+2\sqrt{7}}{9}$): $\mathcal{K}_3 = \spanC\{e_{2,0}\}$ (radial level $4$);
+  \item $d=4$ ($\rho_4 = 2\sqrt{15}-4$, $q_4 = \frac{3}{2}+\frac{\sqrt{15}}{6}$): $\mathcal{K}_4 = \spanC\{e_{2,0}\}$ (radial level $4$).
+\end{itemize}
+Quartic local stability at the thresholds $r = \rho_d$ was proved for $d=1,2$ in
+\cite{Wrona2026} and for all four dimensions $1 \le d \le 4$ by F.~D.~Fei \cite{Fei2026}
+(who also showed that $d=5$, $r=10/3$ is a saddle point). Neither \cite{GNO} nor
+\cite{Fei2026} addressed the local structure of maximizers for $r > \rho_d$.
+
+\subsection{Main results}
+The purpose of this paper is to prove the existence, exact leading asymptotics, and
+stability (or instability) of the non-Gaussian branches bifurcating from the Gaussian
+manifold for $r = \rho_d + \delta$, $\delta > 0$ small, in all four quartically stable
+dimensions $d \in \{1,2,3,4\}$.
+
+\begin{theorem}[Supercritical pitchfork bifurcation in $d = 1, 3, 4$]\label{thm:pitchfork}
+Let $d \in \{1,3,4\}$, and let $\phi_d$ be the normalized generator of the one-dimensional
+threshold kernel ($\psi_3$ for $d=1$, and the radial level-$4$ mode $e_{2,0}$ for $d=3,4$),
+with coupled resonant mode $\chi_d$ ($\psi_6$ for $d=1$, and the radial level-$8$ mode
+$e_{4,0}$ for $d=3,4$). There exist a neighborhood $\mathcal{U}_d$ of $\psi_0$ in
+$L^2(\R^d)$ and $\delta_0 > 0$ such that for every $r = \rho_d + \delta$ with
+$0 < \delta < \delta_0$:
+\begin{enumerate}
+  \item There exists a non-Gaussian local maximizer of $S_{d,q_d(r),r}(f)/\norm{f}_2$ in
+  $\mathcal{U}_d$ of the form
+  \[
+    f_r = \psi_0 + a_r \phi_d + w_r, \qquad a_r > 0, \qquad
+    w_r \perp T_{\psi_0}\G_d \oplus \mathcal{K}_d.
+  \]
+  \item As $\delta \downarrow 0$,
+  \begin{align*}
+    a_r^2 &= \frac{\alpha_d}{2\beta_d}\,\delta + o(\delta), &
+    w_r &= b_d^* a_r^2 \chi_d + o_{L^2}(\delta), \\
+    -\mathcal{D}_{d,r}(f_r) &= \frac{\alpha_d^2}{4\beta_d}\,\delta^2 + o(\delta^2),
+  \end{align*}
+  where the exact algebraic constants $\alpha_d, \beta_d > 0$ and $b_d^*$ are given in
+  Table~\ref{tab:constants} and Section~\ref{sec:d34}.
+  \item For $d=1$ (where $\mathcal{D}_{1,r}$ is uniformly $C^{4,1/2}$), $f_r$ is unique
+  in $\mathcal{U}_1$ up to $\G_1$-symmetries and oscillator rotations, and depends
+  continuously on $r$. For $d=3,4$, every local maximizer in $\mathcal{U}_d$ lies in the
+  $\delta^{1/2}$-neighborhood of the symmetry orbit of $f_r$ and satisfies the same
+  asymptotic formulas.
+\end{enumerate}
+\end{theorem}
+
+In dimension $d=2$, the kernel $\mathcal{K}_2 = \spanC\{e_{1,1}, e_{1,-1}\} = \spanC\{\phi_1,\phi_2\}$
+is two-dimensional complex, where $\phi_j(y) = (|y|^2-2)y_j\psi_0(y)$ and
+$e_{1,\pm 1} = \frac{1}{\sqrt{2}}(\phi_1 \pm i\phi_2)$. Writing
+$v = c_1\phi_1 + c_2\phi_2 = c_+ e_{1,1} + c_- e_{1,-1}$ (so $|c_1|^2+|c_2|^2 = |c_+|^2+|c_-|^2$
+and $|c_1^2+c_2^2|^2 = 4|c_+|^2|c_-|^2$), the reduced quartic form at $r = \rho_2 = 6$ is
+\begin{equation}\label{eq:d2-quartic-intro}
+  D_{\mathrm{eff}}(c_1,c_2)
+  = \frac{43}{342}\bigl(|c_1|^2+|c_2|^2\bigr)^2 + \frac{461}{2565}\bigl|c_1^2+c_2^2\bigr|^2
+  = \frac{43}{342}\bigl(|c_+|^2+|c_-|^2\bigr)^2 + \frac{1844}{2565}|c_+|^2|c_-|^2.
+\end{equation}
+The strict positivity of the anisotropy coefficient $B = \frac{461}{2565} > 0$ breaks the
+degeneracy between rotating (chiral) and standing-wave perturbations.
+
+\begin{theorem}[Chiral pattern selection in $d = 2$]\label{thm:chiral}
+There exist a neighborhood $\mathcal{U}_2$ of $\psi_0$ in $L^2(\R^2)$ and $\delta_0 > 0$
+such that for every $r = 6 + \delta$ with $0 < \delta < \delta_0$:
+\begin{enumerate}
+  \item \emph{(Chiral local maximizers.)} There exists a non-Gaussian local maximizer
+  $f_r^{\mathrm{ch}} \in \mathcal{U}_2$ of $S_{2,q_2(r),r}(f)/\norm{f}_2$ (and its
+  conjugate/reflected partner) of the form
+  \[
+    f_r^{\mathrm{ch}} = \psi_0 + c_+^\delta e_{1,1} + c_-^\delta e_{1,-1} + w_r^{\mathrm{ch}},
+    \qquad c_+^\delta > 0,
+  \]
+  satisfying, as $\delta \downarrow 0$,
+  \begin{align*}
+    (c_+^\delta)^2 &= \frac{57}{86}\,\delta + o(\delta), &
+    |c_-^\delta|^2 &= o(\delta), &
+    w_r^{\mathrm{ch}} &= \frac{11\sqrt{3}}{19}(c_+^\delta)^2 e_{2,2} + o_{L^2}(\delta), \\
+    -\mathcal{D}_{2,r}(f_r^{\mathrm{ch}}) &= \frac{19}{344}\,\delta^2 + o(\delta^2).
+  \end{align*}
+  Furthermore, the invariant pure-chiral subspace $\mathcal{S}_+ = \{c_- = 0\}$ contains a
+  bifurcating critical branch $f_r^{\mathrm{ch},0} = \psi_0 + a_r^{\mathrm{ch}} e_{1,1} + W_r(a_r^{\mathrm{ch}} e_{1,1})$
+  with the same leading asymptotics, which is a strict local minimizer of the leading
+  reduced quartic functional in all directions, with transverse ($m = -1$) quadratic
+  coefficient $\frac{922}{1935}\delta + o(\delta) > 0$.
+  \item \emph{(Instability of the standing-wave branch.)} Along the real standing-wave
+  subspace ($c_1 \in \R$, $c_2 = 0$, i.e.\ $|c_+|=|c_-|$), there is a bifurcating
+  stationary branch $f_r^{\mathrm{sw}}$ with amplitude
+  $\norm{v_r^{\mathrm{sw}}}_2^2 = \frac{855}{3134}\delta + o(\delta)$ and strictly smaller
+  gain
+  \[
+    -\mathcal{D}_{2,r}(f_r^{\mathrm{sw}}) = \frac{285}{12536}\,\delta^2 + o(\delta^2)
+    < \frac{19}{344}\,\delta^2 + o(\delta^2).
+  \]
+  Every standing-wave critical point is a saddle point of $\mathcal{D}_{2,r}$, unstable
+  in the chiral symmetry-breaking direction $|c_+|^2 - |c_-|^2$ (with negative curvature
+  $-4B = -\frac{1844}{2565}$ at quartic order).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Dimension & $\rho_d$ & $\alpha_d = -a_d'(\rho_d)$ & $\beta_d$ (reduced quartic) & Gain $-\mathcal{D}_{d,r}/\delta^2$ \\\midrule
+$d=1$ & $10$ & $\frac{1}{10} = 0.1$ & $\frac{2238}{1925} \approx 1.1626$ & $\frac{77}{35808} \approx 0.002150$ \\
+$d=2$ (chiral) & $6$ & $\frac{1}{6} \approx 0.1667$ & $\frac{43}{342} \approx 0.1257$ & $\frac{19}{344} \approx 0.055233$ \\
+$d=2$ (standing) & $6$ & $\frac{1}{6} \approx 0.1667$ & $\frac{1567}{5130} \approx 0.3055$ & $\frac{285}{12536} \approx 0.022735$ \\
+$d=3$ & $4\sqrt{7}-6$ & $\frac{28}{361}+\frac{37\sqrt{7}}{1083} \approx 0.1680$ & $\approx 0.087075$ & $\approx 0.080988$ \\
+$d=4$ & $2\sqrt{15}-4$ & $\frac{15}{121}+\frac{19\sqrt{15}}{484} \approx 0.2760$ & $\approx 0.002441$ & $\approx 7.803175$ \\\bottomrule
+\end{tabular}
+\caption{Exact bifurcation constants for $r = \rho_d + \delta$ ($\delta \downarrow 0$).
+Closed algebraic expressions for $\beta_3, \beta_4$ and the gains in $d=3,4$ are given in
+Section~\ref{sec:d34}.}\label{tab:constants}
+\end{table}
+
+\begin{remark}[Approach to the $d=5$ saddle transition]
+Notice that the reduced quartic coefficient $\beta_d$ decreases rapidly with dimension,
+from $\beta_1 \approx 1.163$ and $\beta_2^{\mathrm{ch}} \approx 0.126$ to
+$\beta_3 \approx 0.0871$ and $\beta_4 \approx 0.00244$. This near-vanishing in $d=4$
+foreshadows the sign change in $d=5$ ($\rho_5 = 10/3$), where \cite{Fei2026} showed that
+Gaussians are saddle points already at the threshold.
+\end{remark}
+
+\section{Common Framework: Lens Transform, Normal Slice, and Uniform Reduction}\label{sec:framework}
+
+\subsection{Lens transform and symmetries}
+Let $H_{\mathrm{osc}} = \frac{1}{2}(-\Delta + |y|^2)$ on $L^2(\R^d)$, with oscillator
+level decomposition $f = \sum_{n\ge 0} f_n$. By \cite[Proposition~2.2]{GNO}, for every
+admissible $(q,r)$ the lens transform $t = \tan\theta$, $y = x\cos\theta$ yields
+\begin{equation}\label{eq:lens}
+  S_{d,q,r}(f)^q = \int_{-\pi/2}^{\pi/2} \norm{U_f(\theta)}_{L^r(\R^d)}^q \, d\theta,
+  \qquad U_f(\theta) = \sum_{n\ge 0} e^{in\theta} f_n.
+\end{equation}
+Since $f_n(-y) = (-1)^n f_n(y)$, the integrand is $\pi$-periodic, so $\mathcal{D}_{d,r}$
+is invariant under oscillator rotations $R_\phi : f_n \mapsto e^{in\phi} f_n$, as well as
+spatial rotations $O(d)$, complex conjugation, and the $\G_d$-symmetries.
+We denote the normalized time average by
+$\langle F \rangle = \frac{1}{\pi}\int_{-\pi/2}^{\pi/2} F(\theta)\,d\theta$ and the
+Gaussian expectation by $\E_r[g] = \int_{\R^d} g(y)\,\psi_0(y)^r\,dy / \int_{\R^d}\psi_0^r$.
+By spatial parity, every non-vanishing spatial integral of oscillator eigenfunctions has
+even total level, so its time average vanishes unless its total signed frequency is zero
+(the selection rule of \cite[Lemma~2.1]{Wrona2026}).
+
+\subsection{Normal slice and spectral gap}
+The tangent space to $\G_d$ at $\psi_0$ is
+$T_{\psi_0}\G_d = \spanC\{\psi_0,\, y_1\psi_0, \dots, y_d\psi_0,\, (|y|^2 - \frac{d}{2})\psi_0\}$.
+By the implicit function theorem and Gaussian overlap decay (as in \cite[Lemma~2.3]{Wrona2026}),
+every $f$ sufficiently close to $\psi_0$ has a unique nearest Gaussian $G_f \in \G_d$,
+and a continuous family of $\G_d$-symmetries $A_f$ transports $f$ into the normal slice
+$A_f f = \psi_0 + h$ with $h \perp T_{\psi_0}\G_d$.
+
+Decompose the slice as
+\[
+  h = v + w, \qquad v \in \mathcal{K}_d, \qquad w \in \mathcal{M}_d^\perp := (T_{\psi_0}\G_d \oplus \mathcal{K}_d)^\perp.
+\]
+On the slice, the quadratic form of $\mathcal{D}_{d,r}$ at $\psi_0$ is diagonal in the
+Hermite/Laguerre eigenbasis \cite{GNO}, with eigenvalues
+\begin{equation}\label{eq:hessian-eig}
+  a_{k,\ell}(d,r) = \frac{q_d(r)}{2}\left[
+    1 - \frac{r}{2}\E_r[|P_{k,\ell}|^2] + \frac{r - q_d(r)}{2}\,\delta_{\ell,0}\,\bigl(\E_r[P_{k,0}]\bigr)^2
+  \right],
+\end{equation}
+where $P_{k,\ell}\psi_0$ is the normalized eigenfunction of radial degree $k$ and
+spherical harmonic degree $\ell$. At $r = \rho_d$, $a_d(\rho_d) = 0$ on $\mathcal{K}_d$,
+while on $\mathcal{M}_d^\perp$ there is a uniform spectral gap $\gamma_d > 0$
+(proved in \cite{GNO,Wrona2026,Fei2026}). By continuity of the spectrum in $r$, there
+exist $\delta_1 > 0$ and $\gamma_d' > 0$ such that for all $r \in [\rho_d - \delta_1, \rho_d + \delta_1]$,
+\begin{equation}\label{eq:uniform-gap}
+  \langle w, \mathcal{H}_{d,r} w \rangle \ge \gamma_d' \norm{w}_2^2 \qquad
+  \text{for all } w \in \mathcal{M}_d^\perp,
+\end{equation}
+where $\langle h, \mathcal{H}_{d,r} h \rangle$ denotes the quadratic form of $\mathcal{D}_{d,r}$
+at $\psi_0$.
+
+\subsection{$C^2$ Lyapunov--Schmidt reduction and uniform fourth-order expansion}
+For $d=1$ we have $q_1(10) = 5 > 4$, so $\mathcal{D}_{1,r}$ is uniformly $C^{4,1/2}$ on
+a neighborhood of $\psi_0$ in $L^2(\R)$ \cite[Section~6]{Wrona2026}.
+For $d \in \{2,3,4\}$, however, $q_d(\rho_d) \in (2, 3]$ and $r > 3$: the functional
+$\mathcal{D}_{d,r}$ is \emph{not} $C^4$ on $L^2(\R^d)$, because the Strichartz inequality
+controls only $L^{q_d(r)}_\theta L^r_y$.
+Nevertheless, because $q_d(r) > 2$ and $r > 3$ on $[\rho_d - \delta_1, \rho_d + \delta_1]$,
+the functional $\mathcal{D}_{d,r}$ is uniformly $C^2$ on a fixed ball around $\psi_0$ in
+$L^2(\R^d)$.
+
+\begin{proposition}[Uniform reduction to $\mathcal{K}_d$]\label{prop:reduction}
+Let $d \in \{1,2,3,4\}$. There exist $\eta_0, \delta_1 > 0$ such that for every
+$r \in [\rho_d - \delta_1, \rho_d + \delta_1]$ and every $v \in \mathcal{K}_d$ with
+$\norm{v}_2 \le \eta_0$:
+\begin{enumerate}
+  \item There is a unique minimizer $w = W_r(v)$ of $w \mapsto \mathcal{D}_{d,r}(\psi_0 + v + w)$
+  in $\{w \in \mathcal{M}_d^\perp : \norm{w}_2 \le \eta_0\}$. It solves
+  $\nabla_w \mathcal{D}_{d,r}(\psi_0 + v + W_r(v)) = 0$, depends $C^1$-smoothly on $v$,
+  is equivariant under all symmetries preserving $\mathcal{K}_d$, and satisfies
+  \begin{equation}\label{eq:W-asymp}
+    W_r(v) = w_{\mathrm{opt},r}(v) + o_{L^2}(\norm{v}_2^2), \qquad
+    w_{\mathrm{opt},r}(v) := -\tfrac{1}{2}\mathcal{H}_{d,r}^{-1}\mathcal{B}_{d,r}(v),
+  \end{equation}
+  uniformly in $r$, where $\mathcal{B}_{d,r} : \mathcal{K}_d \to E_d'$ is the resonant
+  quadratic coupling into oscillator level $6$ ($d=1,2$) or radial level $8$ ($d=3,4$).
+  \item The reduced functional $\Psi_{d,r}(v) := \mathcal{D}_{d,r}(\psi_0 + v + W_r(v))$
+  satisfies the uniform fourth-order expansion
+  \begin{equation}\label{eq:Psi-exp}
+    \Psi_{d,r}(v) = a_d(r)\norm{v}_2^2 + D_{\mathrm{eff},d,r}(v) + R_{d,r}(v),
+    \qquad |R_{d,r}(v)| = o(\norm{v}_2^4)
+  \end{equation}
+  as $\norm{v}_2 \to 0$, uniformly for $r \in [\rho_d - \delta_1, \rho_d + \delta_1]$,
+  where $D_{\mathrm{eff},d,r}(v) = \mathcal{Q}_{4,d,r}(v) - \frac{1}{2}\langle \mathcal{B}_{d,r}(v), \mathcal{H}_{d,r}^{-1}\mathcal{B}_{d,r}(v) \rangle$
+  is continuous in $r$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\mathcal{D}_{d,r}$ is uniformly $C^2$ on a fixed ball around $\psi_0$ and
+$D^2_{ww}\mathcal{D}_{d,r}(\psi_0) = 2\mathcal{H}_{d,r} \ge 2\gamma_d' I$ on
+$\mathcal{M}_d^\perp$, the map $w \mapsto \mathcal{D}_{d,r}(\psi_0 + v + w)$ is uniformly
+strongly convex on $\{\norm{w}_2 \le \eta_0\}$ for $\norm{v}_2 \le \eta_0$ small.
+Since $\nabla_w\mathcal{D}_{d,r}(\psi_0 + v) = O(\norm{v}_2^2)$ (the linear term vanishes
+by orthogonality to $\mathcal{K}_d$), the Banach contraction principle / $C^1$ implicit
+function theorem yields a unique $C^1$ solution $W_r(v)$ with $\norm{W_r(v)}_2 = O(\norm{v}_2^2)$
+uniformly in $r$. Uniqueness implies equivariance.
+
+To establish \eqref{eq:W-asymp}--\eqref{eq:Psi-exp} without $C^4$ regularity when
+$q_d(r) \in (2,3]$, we use the good/bad time decomposition of \cite[Lemma~10.1]{Wrona2026}.
+Fix $\varepsilon_1 > 0$ small and split $(-\pi/2,\pi/2) = E_{\mathrm{good}} \cup E_{\mathrm{bad}}$,
+where $E_{\mathrm{bad}} = \{\theta : \norm{U_w(\theta)}_r > \varepsilon_1\}$.
+Since $v \in \mathcal{K}_d$ is a finite linear combination of Hermite/Laguerre functions,
+$\norm{U_v(\theta)}_r \le C_0 \norm{v}_2$ uniformly in $\theta$ and $r$.
+On $E_{\mathrm{bad}}$, the Strichartz inequality yields
+$\int_{E_{\mathrm{bad}}} \norm{U_w(\theta)}_r^{q_d(r)}\,d\theta \le C \norm{w}_2^{q_d(r)}$,
+which is $o(\norm{w}_2^2)$ uniformly in $r$ because $q_d(r) > 2$.
+On $E_{\mathrm{good}}$, we have $\norm{U_h(\theta)}_r \le C_0\norm{v}_2 + \varepsilon_1$,
+and the scalar function $s \mapsto |1 + s|^r$ is $C^\infty$ on $|s| < 1/2$.
+Splitting spatially into $|U_h| \le \frac{1}{2}\psi_0$ and $|U_h| > \frac{1}{2}\psi_0$,
+the tail is bounded by $C\int_{|U_v| > \psi_0/4}|U_v|^r + C\int |U_w|^r$: the first term is
+exponentially small in $\norm{v}_2^{-1/2}$ (since $v \in \mathcal{K}_d$ is a fixed
+polynomial times $\psi_0$), while on $E_{\mathrm{good}}$ the second satisfies
+$\norm{U_w(\theta)}_r^r \le \varepsilon_1^{r - q_d(r)}\norm{U_w(\theta)}_r^{q_d(r)}$
+(as $r > q_d(r) > 2$, even when $r = \rho_4 < 4$), whose $\theta$-integral is
+$O(\norm{w}_2^{q_d(r)})$. This gives
+the fourth-order expansion in $(v, w)$ with remainder
+$O(\norm{v}_2^5 + \norm{v}_2^3\norm{w}_2 + \norm{v}_2\norm{w}_2^2 + \norm{w}_2^{q_d(r)})$
+uniformly in $r$.
+Evaluating at $w = W_r(v)$ (which satisfies $\norm{W_r(v)}_2 = O(\norm{v}_2^2)$) and
+completing the square in $w$ yields both \eqref{eq:W-asymp} and \eqref{eq:Psi-exp},
+since $\norm{w}_2^{q_d(r)} = O(\norm{v}_2^{2q_d(r)}) = o(\norm{v}_2^4)$ as $2q_d(r) > 4$.
+\end{proof}
+
+\section{Chiral Pattern Selection in Dimension Two ($r = 6 + \delta$)}\label{sec:d2}
+
+In $d=2$, we have $q_2(r) = \frac{2r}{r-2}$ and $\rho_2 = 6$, $q_2(6) = 3$.
+By \eqref{eq:hessian-eig} (cf.\ \cite[Section~3]{GNO} and \cite[Section~8]{Wrona2026}),
+the eigenvalue on $\mathcal{K}_2 = \spanC\{e_{1,1}, e_{1,-1}\}$ is
+\begin{equation}\label{eq:d2-eig}
+  a_{1,\pm 1}(2,r)
+  = \frac{q_2(r)}{2} \left(-\frac{(r-2)(r-6)}{r^2}\right)
+  = -\frac{r-6}{r}.
+\end{equation}
+Hence for $r = 6 + \delta$,
+\[
+  a_{1,\pm 1}(2, 6+\delta) = -\frac{\delta}{6} + O(\delta^2), \qquad \alpha_2 = \frac{1}{6}.
+\]
+At $r = 6$, the reduced quartic form on $\mathcal{K}_2$ was computed in exact rational
+arithmetic in \cite[Proposition~10.2]{Wrona2026}:
+\[
+  D_{\mathrm{eff},2,6}(c_1,c_2)
+  = A\bigl(|c_1|^2 + |c_2|^2\bigr)^2 + B\bigl|c_1^2 + c_2^2\bigr|^2,
+  \qquad A = \frac{43}{342}, \qquad B = \frac{461}{2565}.
+\]
+In the chiral basis $v = c_+ e_{1,1} + c_- e_{1,-1}$, where $c_1 = \frac{c_+ + c_-}{\sqrt{2}}$
+and $c_2 = \frac{i(c_+ - c_-)}{\sqrt{2}}$, we have $|c_1|^2 + |c_2|^2 = |c_+|^2 + |c_-|^2$
+and $c_1^2 + c_2^2 = 2c_+ c_-$, so
+\begin{equation}\label{eq:d2-chiral-form}
+  \Psi_{2,6+\delta}(c_+,c_-)
+  = -\frac{\delta}{6}\bigl(|c_+|^2 + |c_-|^2\bigr)
+    + A\bigl(|c_+|^2 + |c_-|^2\bigr)^2
+    + 4B\,|c_+|^2 |c_-|^2
+    + o\bigl(\delta(|c_+|^2+|c_-|^2) + (|c_+|^2+|c_-|^2)^2\bigr).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chiral}]
+Rescale $(c_+, c_-) = \sqrt{\delta}\,(\tilde{c}_+, \tilde{c}_-)$ and define
+\[
+  \widetilde{\Psi}_\delta(\tilde{c}_+, \tilde{c}_-)
+  := \frac{1}{\delta^2}\Psi_{2,6+\delta}(\sqrt{\delta}\,\tilde{c}_+, \sqrt{\delta}\,\tilde{c}_-).
+\]
+By \eqref{eq:d2-chiral-form}, as $\delta \downarrow 0$, $\widetilde{\Psi}_\delta$ converges
+uniformly on compact subsets of $\C^2$ to the exact quartic polynomial
+\[
+  \widetilde{\Psi}_0(\tilde{c}_+, \tilde{c}_-)
+  = -\frac{1}{6}\bigl(|\tilde{c}_+|^2 + |\tilde{c}_-|^2\bigr)
+    + A\bigl(|\tilde{c}_+|^2 + |\tilde{c}_-|^2\bigr)^2
+    + 4B\,|\tilde{c}_+|^2 |\tilde{c}_-|^2.
+\]
+
+\emph{1. Chiral branch.}
+Since $A > 0$ and $B > 0$, we have $4B|\tilde{c}_+|^2|\tilde{c}_-|^2 \ge 0$, with equality
+iff $\tilde{c}_+ = 0$ or $\tilde{c}_- = 0$. Therefore $\widetilde{\Psi}_0$ attains its
+strict global minimum on $\C^2$ precisely on the two circles
+\[
+  \mathcal{C}_+ = \Bigl\{(\tilde{c}_+, 0) : |\tilde{c}_+|^2 = \frac{1}{12A} = \frac{57}{86}\Bigr\},
+  \qquad
+  \mathcal{C}_- = \Bigl\{(0, \tilde{c}_-) : |\tilde{c}_-|^2 = \frac{57}{86}\Bigr\},
+\]
+with minimum value
+\[
+  \min_{\C^2}\widetilde{\Psi}_0 = -\frac{1}{144A} = -\frac{19}{344}.
+\]
+Expanding $\widetilde{\Psi}_0$ around $(\tilde{c}_+, 0) \in \mathcal{C}_+$ with
+$\tilde{c}_+ = \sqrt{\frac{57}{86}} + s$ ($s \in \R$) and $\tilde{c}_- \in \C$:
+\[
+  \widetilde{\Psi}_0\Bigl(\sqrt{\tfrac{57}{86}}+s,\,\tilde{c}_-\Bigr)
+  = -\frac{19}{344}
+    + \frac{1}{3}s^2
+    + \frac{B}{3A}|\tilde{c}_-|^2
+    + O\bigl(|s|^3 + |\tilde{c}_-|^4\bigr),
+\]
+where $\frac{B}{3A} = \frac{461/2565}{3 \cdot 43/342} = \frac{922}{1935} > 0$.
+Thus $\mathcal{C}_+$ is a strict, nondegenerate local (in fact global) minimum of
+$\widetilde{\Psi}_0$ modulo the $U(1)$ phase symmetry.
+
+By $U(1) \times SO(2)$ equivariance of $\Psi_{2,6+\delta}$, the subspace
+$\mathcal{S}_+ = \{c_- = 0\}$ is invariant under $\nabla \Psi_{2,6+\delta}$.
+For any small $\varepsilon > 0$, the compact neighborhood
+$\mathcal{N}_\varepsilon = \{(\tilde{c}_+, \tilde{c}_-) : \bigl||\tilde{c}_+|^2 - \frac{57}{86}\bigr| \le \varepsilon,\, |\tilde{c}_-| \le \varepsilon\}$
+has $\min_{\partial\mathcal{N}_\varepsilon} \widetilde{\Psi}_0 > -\frac{19}{344}$.
+By uniform convergence $\widetilde{\Psi}_\delta \to \widetilde{\Psi}_0$ on
+$\mathcal{N}_\varepsilon$, for all sufficiently small $\delta > 0$ the continuous function
+$\widetilde{\Psi}_\delta$ attains its minimum on $\mathcal{N}_\varepsilon$ at an interior
+point $(\tilde{c}_+^\delta, \tilde{c}_-^\delta)$, which must converge to $\mathcal{C}_+$
+as $\delta \downarrow 0$. Using the $U(1) \times SO(2)$ phase symmetries
+$(c_+, c_-) \mapsto (e^{i(\theta+\varphi)}c_+, e^{i(\theta-\varphi)}c_-)$ to choose
+$c_+^\delta = \sqrt{\delta}\,\tilde{c}_+^\delta > 0$, we obtain a local minimizer
+$f_r^{\mathrm{ch}} = \psi_0 + c_+^\delta e_{1,1} + c_-^\delta e_{1,-1} + W_r(v^\delta)$
+with $(c_+^\delta)^2 = \frac{57}{86}\delta + o(\delta)$, $|c_-^\delta|^2 = o(\delta)$,
+and $-\mathcal{D}_{2,r}(f_r^{\mathrm{ch}}) = \frac{19}{344}\delta^2 + o(\delta^2)$.
+Restricting to the invariant subspace $\mathcal{S}_+ = \{c_- = 0\}$ yields the pure-chiral
+critical branch $f_r^{\mathrm{ch},0} = \psi_0 + a_r^{\mathrm{ch}} e_{1,1} + W_r(a_r^{\mathrm{ch}} e_{1,1})$
+with $(a_r^{\mathrm{ch}})^2 = \frac{57}{86}\delta + o(\delta)$.
+By Proposition~\ref{prop:reduction}, $W_r(v^\delta) = \frac{11\sqrt{3}}{19}(c_+^\delta)^2 e_{2,2} + o_{L^2}(\delta)$
+(using the optimal level-$6$ coupling $\beta = \frac{11\sqrt{3}}{19}$ from \cite[Proposition~10.2]{Wrona2026}).
+Finally, by the normal slice lemma, every perturbation near $f_r^{\mathrm{ch}}$ in
+$L^2(\R^2)$ transports into a slice neighborhood of $f_r^{\mathrm{ch}}$, so
+$f_r^{\mathrm{ch}}$ is a local maximizer of $S_{2,q_2(r),r}(f)/\norm{f}_2$ in $L^2(\R^2)$.
+
+\emph{2. Standing-wave branch and saddle instability.}
+Restrict to the real subspace $c_1 \in \R$, $c_2 = 0$ (equivalently $\tilde{c}_+ = \tilde{c}_- = \frac{x}{\sqrt{2}}$, $x \in \R$).
+This subspace is invariant under complex conjugation and reflection $(y_1,y_2) \mapsto (y_1,-y_2)$,
+so any critical point of $\Psi_{2,6+\delta}$ restricted to this line is a critical point
+of $\Psi_{2,6+\delta}$ on $\C^2$. On this line,
+\[
+  \widetilde{\Psi}_0\Bigl(\frac{x}{\sqrt{2}},\frac{x}{\sqrt{2}}\Bigr)
+  = -\frac{1}{6}x^2 + (A + B)x^4,
+  \qquad A + B = \frac{43}{342} + \frac{461}{2565} = \frac{1567}{5130}.
+\]
+This has a strict minimum at $x_*^2 = \frac{1}{12(A+B)} = \frac{855}{3134}$ with value
+$-\frac{1}{144(A+B)} = -\frac{285}{12536}$. By uniform convergence, $\Psi_{2,6+\delta}$
+restricted to $\{c_1 \in \R, c_2 = 0\}$ has a local minimizer $f_r^{\mathrm{sw}}$ with
+amplitude $\frac{855}{3134}\delta + o(\delta)$ and gain $\frac{285}{12536}\delta^2 + o(\delta^2)$.
+
+To prove that $f_r^{\mathrm{sw}}$ is a saddle point (not a local minimizer of
+$\mathcal{D}_{2,r}$), perturb it in the chiral direction at fixed norm $\rho = x^2$:
+set $|\tilde{c}_+|^2 = \frac{\rho}{2} + s$, $|\tilde{c}_-|^2 = \frac{\rho}{2} - s$. Then
+\[
+  \widetilde{\Psi}_0(\tilde{c}_+, \tilde{c}_-)
+  = -\frac{1}{6}\rho + (A+B)\rho^2 - 4B s^2.
+\]
+Since $-4B = -\frac{1844}{2565} < 0$, for any fixed small $s \ne 0$ we have
+$\widetilde{\Psi}_\delta(\sqrt{\frac{\rho}{2}+s}, \sqrt{\frac{\rho}{2}-s}) < \widetilde{\Psi}_\delta(\sqrt{\frac{\rho}{2}}, \sqrt{\frac{\rho}{2}})$
+for all sufficiently small $\delta > 0$. Thus $f_r^{\mathrm{sw}}$ is unstable in the
+chiral symmetry-breaking direction and cannot be a local maximizer of the Strichartz quotient.
+\end{proof}
+
+\section{Exact Pitchfork Bifurcation in Dimensions $d = 1, 3, 4$}\label{sec:d34}
+
+\subsection{Dimension $d = 1$ ($\rho_1 = 10$)}
+For $d=1$, $q_1(r) = \frac{4r}{r-2}$, $a_3(r) = -\frac{r-10}{r}$ ($\alpha_1 = \frac{1}{10}$),
+$\beta_1 = \frac{2238}{1925}$, and $b_1^* = \frac{37\sqrt{5}}{77}$.
+Because $q_1(10) = 5 > 4$, $\mathcal{D}_{1,r}$ is uniformly $C^{4,1/2}$, giving full
+uniqueness and continuity of the bifurcating branch $a_r^2 = \frac{385}{8952}\delta + o(\delta)$
+with gain $\frac{77}{35808}\delta^2 + o(\delta^2)$; this was established in
+\cite[Theorem~6.1]{Wrona2026} and is included in Theorem~\ref{thm:pitchfork} for completeness.
+
+\subsection{Dimensions $d = 3$ ($\rho_3 = 4\sqrt{7}-6$) and $d = 4$ ($\rho_4 = 2\sqrt{15}-4$)}
+For $d \in \{3,4\}$, let $\nu = \frac{d}{2} - 1$ ($\nu = \frac{1}{2}$ for $d=3$, $\nu = 1$
+for $d=4$). The normalized radial oscillator eigenfunctions are
+\[
+  e_{k,0}(y) = \binom{k+\nu}{k}^{-1/2} L_k^{(\nu)}(|y|^2)\,\psi_0(y) =: P_k(|y|^2)\,\psi_0(y),
+\]
+of oscillator level $2k$. Under the Gaussian probability measure $\E_r$, $t = |y|^2$ is
+$\mathrm{Gamma}(\frac{d}{2}, \frac{r}{2})$-distributed, with moments
+$\E_r[t^m] = (\frac{2}{r})^m \prod_{j=0}^{m-1}(\frac{d}{2}+j)$.
+
+Evaluating \eqref{eq:hessian-eig} for $k = 2$ (level $4$) gives the threshold eigenvalue:
+\begin{align*}
+  a_{2,0}(3,r) &= -\frac{r^2 + 12r - 76}{6 r^2}, & \rho_3 &= 4\sqrt{7} - 6, &
+  q_3(\rho_3) &= \frac{16 + 2\sqrt{7}}{9}, \\
+  a_{2,0}(4,r) &= -\frac{r^2 + 8r - 44}{4 r^2}, & \rho_4 &= 2\sqrt{15} - 4, &
+  q_4(\rho_4) &= \frac{3}{2} + \frac{\sqrt{15}}{6}.
+\end{align*}
+Differentiating at $r = \rho_d$ yields the exact linear crossing slopes $\alpha_d = -a_{2,0}'(\rho_d) > 0$:
+\begin{equation}\label{eq:alpha34}
+  \alpha_3 = \frac{28}{361} + \frac{37\sqrt{7}}{1083} \approx 0.167953,
+  \qquad
+  \alpha_4 = \frac{15}{121} + \frac{19\sqrt{15}}{484} \approx 0.276006.
+\end{equation}
+
+By the selection rule and $O(d)$-invariance, the quadratic coupling $\mathcal{B}_{d,\rho_d}(e_{2,0})$
+of two level-$4$ radial modes couples exclusively to the radial level-$8$ mode $e_{4,0}$
+(frequency $4 + 4 - 8 = 0$). Expanding $\mathcal{D}_{d,\rho_d}(\psi_0 + \varepsilon e_{2,0} + b\varepsilon^2 e_{4,0})$
+to fourth order in $\varepsilon$ via exact symbolic Gaussian moments of $L_2^{(\nu)}(t)$
+and $L_4^{(\nu)}(t)$ (verified in exact arithmetic in $\mathbb{Q}(\sqrt{7})$ and
+$\mathbb{Q}(\sqrt{15})$) yields the quadratic polynomial
+$a_{4,0}(d,\rho_d) b^2 + B_d b + C_d$, whose minimum at $b = b_d^*$ gives the exact
+reduced quartic coefficient $\beta_d = C_d - B_d^2 / (4 a_{4,0}(d,\rho_d)) > 0$:
+
+\begin{itemize}
+  \item For $d = 3$:
+  \begin{align*}
+    a_{4,0}(3,\rho_3) &= \frac{167319536}{141137643} - \frac{18693672\sqrt{7}}{47045881} \approx 0.134217, \\
+    b_3^* &= \frac{6899749\sqrt{70} - 3591455\sqrt{10}}{39723620} \approx 1.167322, \\
+    \beta_3 &= \frac{2062393125598}{11647849234545} - \frac{44018552212\sqrt{7}}{1294205470505} \approx 0.087075, \\
+    \frac{\alpha_3}{2\beta_3} &= \frac{2865459845115}{6094139609378} + \frac{2276729316885\sqrt{7}}{12188279218756} \approx 0.964417, \\
+    \frac{\alpha_3^2}{4\beta_3} &= \frac{988984438645}{24376558437512} + \frac{186190808475\sqrt{7}}{12188279218756} \approx 0.080988.
+  \end{align*}
+  \item For $d = 4$:
+  \begin{align*}
+    a_{4,0}(4,\rho_4) &= \frac{4497551}{1771561} - \frac{2187809\sqrt{15}}{3543122} \approx 0.147258, \\
+    b_4^* &= \frac{3259384\sqrt{5} - 707085\sqrt{3}}{5144749} \approx 1.178580, \\
+    \beta_4 &= \frac{162208711381}{602594160872} - \frac{5187796453\sqrt{15}}{75324270109} \approx 0.002441, \\
+    \frac{\alpha_4}{2\beta_4} &= \frac{178187591700}{6305581069} + \frac{46050477799\sqrt{15}}{6305581069} \approx 56.543611, \\
+    \frac{\alpha_4^2}{4\beta_4} &= \frac{196823484915}{50444648552} + \frac{6351852180\sqrt{15}}{6305581069} \approx 7.803175.
+  \end{align*}
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pitchfork} for $d = 3, 4$]
+By Proposition~\ref{prop:reduction} and oscillator-rotation invariance ($a \mapsto e^{4i\theta}a$),
+the reduced functional on $\mathcal{K}_d \cong \C$ depends only on $|a|^2$ and satisfies
+\[
+  \Psi_{d,\rho_d+\delta}(a)
+  = -\alpha_d \delta |a|^2 + \beta_d |a|^4 + o\bigl(\delta |a|^2 + |a|^4\bigr)
+\]
+uniformly as $|a| \to 0$, $\delta \downarrow 0$. Rescaling $a = \sqrt{\delta}\,\tilde{a}$,
+$\delta^{-2}\Psi_{d,\rho_d+\delta}(\sqrt{\delta}\,\tilde{a})$ converges uniformly on
+compact subsets of $\C$ to $-\alpha_d |\tilde{a}|^2 + \beta_d |\tilde{a}|^4$, which
+attains its strict global minimum on the circle $|\tilde{a}|^2 = \frac{\alpha_d}{2\beta_d}$
+with value $-\frac{\alpha_d^2}{4\beta_d} < 0$.
+Therefore, for all sufficiently small $\delta > 0$, $\Psi_{d,\rho_d+\delta}$ attains a
+local minimum at an interior radius $a_r > 0$ with $a_r^2 = \frac{\alpha_d}{2\beta_d}\delta + o(\delta)$
+and $\Psi_{d,\rho_d+\delta}(a_r) = -\frac{\alpha_d^2}{4\beta_d}\delta^2 + o(\delta^2)$.
+The profile $f_r = \psi_0 + a_r e_{2,0} + W_r(a_r e_{2,0})$ is radial, non-Gaussian, and
+lifts via the normal slice to a local maximizer of $S_{d,q_d(r),r}(f)/\norm{f}_2$ in
+$L^2(\R^d)$.
+\end{proof}
+
+\section*{Use of AI}
+AI assistants (Antigravity / Gemini, OpenAI Codex, and Anthropic Claude) were used to
+assist with literature verification, symbolic algebra in \texttt{SymPy} for the exact
+rational and algebraic bifurcation coefficients in $d=1,2,3,4$, and manuscript drafting.
+All mathematical arguments and symbolic computations were verified by the author, who
+takes full responsibility for the content of this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{ChristQuilodran}
+M.~Christ and R.~Quilodr\'an,
+\emph{Gaussians rarely extremize adjoint Fourier restriction inequalities for paraboloids},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{142} (2014), 887--896.
+
+\bibitem{Fei2026}
+F.~D.~Fei,
+\emph{Quartic Gaussian stability at four Strichartz thresholds},
+preprint (21 December 2026).
+
+\bibitem{Foschi}
+D.~Foschi,
+\emph{Maximizers for the Strichartz inequality},
+J.\ Eur.\ Math.\ Soc.\ \textbf{9} (2007), 739--774.
+
+\bibitem{Gon}
+F.~Gon\c{c}alves,
+\emph{Orthogonal polynomials and sharp estimates for the Schr\"odinger equation},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2019}, 2356--2383.
+
+\bibitem{GN}
+F.~Gon\c{c}alves and G.~Negro,
+\emph{Local maximizers of adjoint Fourier restriction estimates for the cone, paraboloid and sphere},
+Anal.\ PDE \textbf{15} (2022), 1097--1130.
+
+\bibitem{GNO}
+F.~Gon\c{c}alves, G.~Negro and D.~Oliveira e Silva,
+\emph{Gaussians do not always maximize mixed-norm Strichartz inequalities for the Schr\"odinger equation},
+\href{https://arxiv.org/abs/2609.11644}{arXiv:2609.11644} (2026).
+
+\bibitem{HZ}
+D.~Hundertmark and V.~Zharnitsky,
+\emph{On sharp Strichartz inequalities in low dimensions},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2006}, Art.\ ID 34080.
+
+\bibitem{Wrona2026}
+R.~Wrona,
+\emph{Quartic Gaussian stability at the mixed-norm Strichartz thresholds in dimensions one and two},
+preprint (17 December 2026).
+
+\end{thebibliography}
+
+\end{document}
