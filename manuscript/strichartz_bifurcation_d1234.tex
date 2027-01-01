@@ -1,584 +1,1400 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=26mm]{geometry}
 \usepackage{microtype,booktabs}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\G}{\mathfrak{G}}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
-\DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\spanC}{span_{\C}}
-
-\title[Non-Gaussian Bifurcation Branches Above Strichartz Thresholds]{%
-Non-Gaussian Bifurcation Branches and Chiral Pattern Selection\\
-Above the Schr\"odinger Strichartz Thresholds in Dimensions $1 \le d \le 4$}
-
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Av}{\mathbb E_T}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\title[Bifurcation and sharp local stability]{Bifurcation and sharp local stability\\at Gaussian Strichartz thresholds}
+\author{Felix Dongting Fei}
 \author{Rafa{\l} Wrona}
-\address{Independent researcher}
-\date{28 December 2026}
-
+\date{1 January 2027}
+\hypersetup{pdftitle={Bifurcation and sharp local stability at Gaussian Strichartz thresholds},pdfauthor={Felix Dongting Fei and Rafał Wrona}}
 \begin{document}
-
 \begin{abstract}
-Gon\c{c}alves, Negro and Oliveira e Silva determined, for each dimension $1 \le d \le 5$,
-a sharp threshold $\rho_d$ such that Gaussians are quadratically stable local maximizers
-of the mixed-norm Schr\"odinger Strichartz quotient $S_{d,q,r}(f)/\norm{f}_2$ for
-$2 < r < \rho_d$, and cease to be local maximizers for $r > \rho_d$.
-At the thresholds $r = \rho_d$ for $1 \le d \le 4$, Gaussians remain strict local
-maximizers with quartic stability (established for $d=1,2$ by the author and for
-$1 \le d \le 4$ by F.~D.~Fei).
-
-In this paper we determine the local variational landscape immediately above the
-thresholds, $r = \rho_d + \delta$ with $\delta > 0$ small, for all four dimensions
-$d \in \{1,2,3,4\}$.
-In dimensions $d = 1, 3, 4$, where the threshold kernel is one-dimensional (level $3$ in
-$d=1$ and radial level $4$ in $d=3,4$), a supercritical pitchfork bifurcation produces a
-unique (modulo symmetries) non-Gaussian branch of strict local maximizers of amplitude
-$\sim \sqrt{\delta}$ and quotient gain $\sim \delta^2$, with exact leading coefficients
-computed in closed algebraic form.
-In dimension $d = 2$ ($\rho_2 = 6$), where the kernel is two-dimensional complex
-(level $3$, angular momenta $m = \pm 1$), equivariant bifurcation under $U(1) \times O(2)$
-is governed by the exact reduced quartic form
-$D_{\mathrm{eff}}(c_1,c_2) = \frac{43}{342}(|c_1|^2+|c_2|^2)^2 + \frac{461}{2565}|c_1^2+c_2^2|^2$.
-Because the anisotropy coefficient $B = \frac{461}{2565}$ is strictly positive, the
-bifurcation exhibits \emph{chiral pattern selection}: the rotating (chiral) branch
-$c_1^2 + c_2^2 = 0$ ($m = \pm 1$) is a strict local maximizer modulo symmetries with
-amplitude $\sqrt{\frac{57}{86}\delta} + o(\sqrt{\delta})$ and $q$th-power gain
-$\frac{19}{344}\delta^2 + o(\delta^2)$, whereas the standing-wave branch
-($c_1,c_2 \in \R$) is a saddle point, unstable in the chiral symmetry-breaking direction,
-with strictly smaller gain $\frac{285}{12536}\delta^2 + o(\delta^2)$.
-For $d = 2, 3, 4$, where $q(\rho_d) \in (2,3]$ precludes $C^4$ regularity on $L^2(\R^d)$,
-we combine $C^2$ Lyapunov--Schmidt reduction on the positive-definite complement with a
-uniform good/bad time decomposition.
+For the mixed-norm Schr\"odinger Strichartz inequalities in dimensions
+one through four, we classify the local maximizers near the Gaussian
+orbit just above the thresholds of Gon\c calves, Negro and Oliveira e Silva.
+A supercritical bifurcation produces a single maximizing orbit.
+In dimension two the maximizing modes are chiral, while the standing
+wave is a saddle. We compute the leading amplitude, resonant correction
+and gain. Although the Gaussian loses local maximality, it still attains
+the best quadratic stability constant relative to the new branches
+in a fixed neighborhood. The infinitesimal constant along the branches
+is asymptotically four times as large. We compute the first correction
+to this ratio and show that it is negative in every dimension considered.
+The proof uses a differentiated reduction with a sixth-order expansion
+and controls the distance to the full symmetry orbit.
 \end{abstract}
-
 \maketitle
 
-\section{Introduction}\label{sec:intro}
+\section{Introduction and main results}
 
-\subsection{Background and thresholds}
-Let $\mathcal{T} f(t,\cdot) = e^{it\Delta/2}f$ denote the free Schr\"odinger propagator
-on $\R^d$, and let $(q,r)$ be a Schr\"odinger-admissible pair:
+Just above the threshold for local maximality, the Gaussian plays
+two different roles. It loses to a branch of non-Gaussian maximizers,
+yet among all nearby competitors it has the smallest deficit per unit
+squared distance to that branch. This minimum is attained in a
+neighborhood of the Gaussian orbit whose size is independent of the
+bifurcation parameter.
+
+The diagonal sharp inequalities in dimensions one and two
+\cite{Foschi,HZ} and the criticality of Gaussians for mixed norms
+\cite{ChristQuilodran,GNO} motivate the study of the Gaussian orbit.
+Building on the oscillator approach of \cite{Gon,GN},
+Gon\c calves, Negro and Oliveira e Silva \cite{GNO} located the
+thresholds for loss of quadratic local stability.
+At the first four thresholds the Hessian acquires a transverse
+kernel, but the optimized fourth-order deficit remains strictly
+positive. This positivity was proved independently in dimensions one and two
+in \cite{WronaThreshold,Fei}, and in dimensions three and four in
+\cite{Fei}. The one-dimensional bifurcation, including uniqueness
+and continuity of the branch, was established in
+\cite[Theorem~8.1]{WronaThreshold}. We recover it here as part of
+a common argument in all four dimensions.
+In dimension five Pinho \cite{Pinho} proved instability at the endpoint itself.
+
+The stability constant for infinitesimal perturbations of the new
+maximizers is asymptotically four times the constant attained at the
+Gaussian. To see the origin of this factor, consider the radial model
+with minimizing radius $R>0$ and $k>0$. Its stability quotient is
 \[
-  \frac{2}{q} + \frac{d}{r} = \frac{d}{2}, \qquad 2 < r < \frac{2d}{(d-2)_+},
+ \frac{k(t^2-R^2)^2}{(t-R)^2}=k(t+R)^2,\qquad t\ge0,\quad t\ne R.
 \]
-so that $q = q_d(r) = \frac{4r}{d(r-2)}$. Define the mixed-norm Strichartz functional
+The value at zero is $kR^2$, whereas the limit at $R$ is $4kR^2$.
+Two issues arise for the full functional. In dimension two one must
+also minimize over polarizations. In every dimension, the distance to
+the maximizing orbit changes when the complementary modes are
+restored. The latter change contributes at the same order as the
+sixth-order term in the reduced deficit.
+
+\subsection{The quotient and its symmetries}
+
+Let $d\in\{1,2,3,4\}$, let
 \[
-  S_{d,q,r}(f) = \norm{\mathcal{T} f}_{L^q_t(\R; L^r_x(\R^d))},
+ \rho=\rho_d=(10,6,4\sqrt7-6,2\sqrt{15}-4)_d,\qquad
+ r=\rho+\delta,\qquad q=\frac{4r}{d(r-2)}
 \]
-and let $\G_d = \{ c\,e^{-a|x|^2 + b\cdot x} : c \in \C\setminus\{0\},\; \Re a > 0,\; b \in \C^d \}$
-be the $(2d+4)$-dimensional real manifold of centred and modulated Gaussians, generated
-from the normalized standard Gaussian $\psi_0(y) = \pi^{-d/4}e^{-|y|^2/2}$ by the
-conformal symmetries of the Schr\"odinger equation.
-For $f \in L^2(\R^d)\setminus\{0\}$, define the dimensionless $q$th-power deficit
-\begin{equation}\label{eq:deficit}
-  \mathcal{D}_{d,r}(f)
-  = 1 - \left(\frac{S_{d,q_d(r),r}(f)/\norm{f}_2}{S_{d,q_d(r),r}(\psi_0)/\norm{\psi_0}_2}\right)^{q_d(r)},
-\end{equation}
-which is invariant under $\G_d$-symmetries, complex conjugation, and oscillator rotations
-$R_\theta$ (Section~\ref{sec:framework}). Maximizing $S_{d,q,r}(f)/\norm{f}_2$ is
-equivalent to minimizing $\mathcal{D}_{d,r}(f)$, and a non-Gaussian maximizer has
-$\mathcal{D}_{d,r}(f) < 0$.
-
-Gaussians are critical points of $\mathcal{D}_{d,r}$ for every admissible pair
-\cite{ChristQuilodran,GNO} and are global maximizers at the diagonal pairs
-$(d,q,r) = (1,6,6), (2,4,4)$ \cite{Foschi,HZ}. In a landmark paper, Gon\c{c}alves, Negro
-and Oliveira e Silva \cite{GNO} diagonalized the Hessian of $\mathcal{D}_{d,r}$ at
-$\psi_0$ in the harmonic oscillator eigenbasis via the lens transform (building on
-\cite{Gon,GN}) and identified, for each $1 \le d \le 5$, a sharp threshold
+with $\delta>0$ small, and put
 \[
-  \rho_1 = 10, \qquad \rho_2 = 6, \qquad \rho_3 = 4\sqrt{7}-6, \qquad
-  \rho_4 = 2\sqrt{15}-4, \qquad \rho_5 = \frac{10}{3},
+ G(x)=\pi^{-d/4}e^{-|x|^2/2},\qquad Sf=e^{-it\Delta/2}f,\qquad
+ J_r(f)=\left(\frac{\norm{Sf}_{L_t^qL_x^r}}
+                       {\norm{SG}_{L_t^qL_x^r}\norm f_2}\right)^q.
 \]
-such that Gaussians are quadratically stable local maximizers for $2 < r < \rho_d$ and
-fail to be local maximizers for $r > \rho_d$.
+The complex Gaussian cone $\G$ consists of the isotropic Gaussians
+$Ae^{-B|x|^2+u\cdot x}$ with $A\in\C\setminus\{0\}$, $u\in\C^d$ and $\operatorname{Re} B>0$.
+We measure distance relative to the $L^2$ norm. In particular, for $f\ne0$,
+\[
+ g(f)=\frac{\dist_2(f,\G)}{\norm f_2}.
+\]
+The symmetries used below are complex scalings, translations, boosts, dilations,
+free time evolution, oscillator rotations, orthogonal maps and complex
+conjugation. They preserve the quotient and the Gaussian cone. In particular,
+both circular polarizations are included when $d=2$.
 
-At the critical thresholds $r = \rho_d$, the Hessian acquires an additional finite-dimensional
-kernel $\mathcal{K}_d \perp T_{\psi_0}\G_d$:
-\begin{itemize}
-  \item $d=1$ ($\rho_1 = 10$, $q_1 = 5$): $\mathcal{K}_1 = \spanC\{\psi_3\}$ (oscillator level $3$);
-  \item $d=2$ ($\rho_2 = 6$, $q_2 = 3$): $\mathcal{K}_2 = \spanC\{e_{1,1}, e_{1,-1}\}$ (level $3$, angular momenta $m = \pm 1$);
-  \item $d=3$ ($\rho_3 = 4\sqrt{7}-6$, $q_3 = \frac{16+2\sqrt{7}}{9}$): $\mathcal{K}_3 = \spanC\{e_{2,0}\}$ (radial level $4$);
-  \item $d=4$ ($\rho_4 = 2\sqrt{15}-4$, $q_4 = \frac{3}{2}+\frac{\sqrt{15}}{6}$): $\mathcal{K}_4 = \spanC\{e_{2,0}\}$ (radial level $4$).
-\end{itemize}
-Quartic local stability at the thresholds $r = \rho_d$ was proved for $d=1,2$ in
-\cite{Wrona2026} and for all four dimensions $1 \le d \le 4$ by F.~D.~Fei \cite{Fei2026}
-(who also showed that $d=5$, $r=10/3$ is a saddle point). Neither \cite{GNO} nor
-\cite{Fei2026} addressed the local structure of maximizers for $r > \rho_d$.
+The normal space at $G$ is
+\[
+ N=\operatorname{span}_{\C}\{G,x_jG,|x|^2G\}^{\perp}.
+\]
+Let $K$ be the threshold null space inside $N$, and let $W=N\ominus K$:
+$K$ is one complex line in dimensions $1,3,4$ and two complex lines in
+dimension $2$. We use orthonormal null coordinates, with circular coordinates
+$z_\pm=(v_1\pm i v_2)/\sqrt2$ in dimension two.
+Let $A_0$ be the unit circle for $d=1,3,4$ and the union of the two
+unit circles on the circular axes in dimension two.
 
-\subsection{Main results}
-The purpose of this paper is to prove the existence, exact leading asymptotics, and
-stability (or instability) of the non-Gaussian branches bifurcating from the Gaussian
-manifold for $r = \rho_d + \delta$, $\delta > 0$ small, in all four quartically stable
-dimensions $d \in \{1,2,3,4\}$.
+All derivatives and Hessians below are real. Write
+$F=1-J_r$ for the deficit relative to the Gaussian. Its restriction to
+the normal slice will be denoted by $F_r(v,w)=F(G+v+w)$.
 
-\begin{theorem}[Supercritical pitchfork bifurcation in $d = 1, 3, 4$]\label{thm:pitchfork}
-Let $d \in \{1,3,4\}$, and let $\phi_d$ be the normalized generator of the one-dimensional
-threshold kernel ($\psi_3$ for $d=1$, and the radial level-$4$ mode $e_{2,0}$ for $d=3,4$),
-with coupled resonant mode $\chi_d$ ($\psi_6$ for $d=1$, and the radial level-$8$ mode
-$e_{4,0}$ for $d=3,4$). There exist a neighborhood $\mathcal{U}_d$ of $\psi_0$ in
-$L^2(\R^d)$ and $\delta_0 > 0$ such that for every $r = \rho_d + \delta$ with
-$0 < \delta < \delta_0$:
-\begin{enumerate}
-  \item There exists a non-Gaussian local maximizer of $S_{d,q_d(r),r}(f)/\norm{f}_2$ in
-  $\mathcal{U}_d$ of the form
-  \[
-    f_r = \psi_0 + a_r \phi_d + w_r, \qquad a_r > 0, \qquad
-    w_r \perp T_{\psi_0}\G_d \oplus \mathcal{K}_d.
-  \]
-  \item As $\delta \downarrow 0$,
-  \begin{align*}
-    a_r^2 &= \frac{\alpha_d}{2\beta_d}\,\delta + o(\delta), &
-    w_r &= b_d^* a_r^2 \chi_d + o_{L^2}(\delta), \\
-    -\mathcal{D}_{d,r}(f_r) &= \frac{\alpha_d^2}{4\beta_d}\,\delta^2 + o(\delta^2),
-  \end{align*}
-  where the exact algebraic constants $\alpha_d, \beta_d > 0$ and $b_d^*$ are given in
-  Table~\ref{tab:constants} and Section~\ref{sec:d34}.
-  \item For $d=1$ (where $\mathcal{D}_{1,r}$ is uniformly $C^{4,1/2}$), $f_r$ is unique
-  in $\mathcal{U}_1$ up to $\G_1$-symmetries and oscillator rotations, and depends
-  continuously on $r$. For $d=3,4$, every local maximizer in $\mathcal{U}_d$ lies in the
-  $\delta^{1/2}$-neighborhood of the symmetry orbit of $f_r$ and satisfies the same
-  asymptotic formulas.
-\end{enumerate}
+\subsection{Supercritical bifurcation and chiral selection}
+\begin{theorem}[Local branch structure]\label{thm:branch}
+There exist $\eta,\delta_0>0$ such that for each $0<\delta<\delta_0$
+there are a unique small positive radius $R=R_r$, varying continuously
+with $r$, and an equivariant map
+$P_r:K\to W$ defined near zero, with $P_r(v)=O(|v|^2)$, such that
+all local maximizers of $J_r$ with $g(f)<\eta$ form the symmetry cone
+$\M_r$ generated by
+\[
+ G+b+P_r(b),\qquad b\in RA_0.
+\]
+They are strict local maximizers modulo this cone. In dimension two the
+maximizing branches are purely circular in the reduced coordinates,
+whereas the balanced standing wave is a saddle point. The common value $J_r^*$
+on $\M_r$ and the radius satisfy
+\begin{align}
+ R_r^2&=\frac{\alpha_d}{2k_d}\delta+O(\delta^2),&
+ J_r^*-1&=\frac{\alpha_d^2}{4k_d}\delta^2+O(\delta^3),\label{eq:branchasym}
+\end{align}
+where
+\[
+ (\alpha_1,\alpha_2,\alpha_3,\alpha_4)
+ =\left(\frac1{10},\frac16,
+ \frac{\rho_3+6}{3\rho_3^2},\frac{\rho_4+4}{2\rho_4^2}\right).
+\]
+Here $k_1=2238/1925$, $k_2=43/342$, and
+\[
+ \begin{split}
+ k_3&=\frac{2062393125598}{11647849234545}
+        -\frac{44018552212}{1294205470505}\sqrt7,\\
+ k_4&=\frac{162208711381}{602594160872}
+        -\frac{5187796453}{75324270109}\sqrt{15}.
+ \end{split}
+\]
 \end{theorem}
 
-In dimension $d=2$, the kernel $\mathcal{K}_2 = \spanC\{e_{1,1}, e_{1,-1}\} = \spanC\{\phi_1,\phi_2\}$
-is two-dimensional complex, where $\phi_j(y) = (|y|^2-2)y_j\psi_0(y)$ and
-$e_{1,\pm 1} = \frac{1}{\sqrt{2}}(\phi_1 \pm i\phi_2)$. Writing
-$v = c_1\phi_1 + c_2\phi_2 = c_+ e_{1,1} + c_- e_{1,-1}$ (so $|c_1|^2+|c_2|^2 = |c_+|^2+|c_-|^2$
-and $|c_1^2+c_2^2|^2 = 4|c_+|^2|c_-|^2$), the reduced quartic form at $r = \rho_2 = 6$ is
-\begin{equation}\label{eq:d2-quartic-intro}
-  D_{\mathrm{eff}}(c_1,c_2)
-  = \frac{43}{342}\bigl(|c_1|^2+|c_2|^2\bigr)^2 + \frac{461}{2565}\bigl|c_1^2+c_2^2\bigr|^2
-  = \frac{43}{342}\bigl(|c_+|^2+|c_-|^2\bigr)^2 + \frac{1844}{2565}|c_+|^2|c_-|^2.
-\end{equation}
-The strict positivity of the anisotropy coefficient $B = \frac{461}{2565} > 0$ breaks the
-degeneracy between rotating (chiral) and standing-wave perturbations.
+Here and below the subscript in $k_d$ labels a dimension, whereas
+$k_r$ denotes the varying pure-mode coefficient at exponent $r$.
+The next statement identifies the leading profiles, including the
+first mode outside the threshold kernel.
 
-\begin{theorem}[Chiral pattern selection in $d = 2$]\label{thm:chiral}
-There exist a neighborhood $\mathcal{U}_2$ of $\psi_0$ in $L^2(\R^2)$ and $\delta_0 > 0$
-such that for every $r = 6 + \delta$ with $0 < \delta < \delta_0$:
-\begin{enumerate}
-  \item \emph{(Chiral local maximizers.)} There exists a non-Gaussian local maximizer
-  $f_r^{\mathrm{ch}} \in \mathcal{U}_2$ of $S_{2,q_2(r),r}(f)/\norm{f}_2$ (and its
-  conjugate/reflected partner) of the form
-  \[
-    f_r^{\mathrm{ch}} = \psi_0 + c_+^\delta e_{1,1} + c_-^\delta e_{1,-1} + w_r^{\mathrm{ch}},
-    \qquad c_+^\delta > 0,
-  \]
-  satisfying, as $\delta \downarrow 0$,
-  \begin{align*}
-    (c_+^\delta)^2 &= \frac{57}{86}\,\delta + o(\delta), &
-    |c_-^\delta|^2 &= o(\delta), &
-    w_r^{\mathrm{ch}} &= \frac{11\sqrt{3}}{19}(c_+^\delta)^2 e_{2,2} + o_{L^2}(\delta), \\
-    -\mathcal{D}_{2,r}(f_r^{\mathrm{ch}}) &= \frac{19}{344}\,\delta^2 + o(\delta^2).
-  \end{align*}
-  Furthermore, the invariant pure-chiral subspace $\mathcal{S}_+ = \{c_- = 0\}$ contains a
-  bifurcating critical branch $f_r^{\mathrm{ch},0} = \psi_0 + a_r^{\mathrm{ch}} e_{1,1} + W_r(a_r^{\mathrm{ch}} e_{1,1})$
-  with the same leading asymptotics, which is a strict local minimizer of the leading
-  reduced quartic functional in all directions, with transverse ($m = -1$) quadratic
-  coefficient $\frac{922}{1935}\delta + o(\delta) > 0$.
-  \item \emph{(Instability of the standing-wave branch.)} Along the real standing-wave
-  subspace ($c_1 \in \R$, $c_2 = 0$, i.e.\ $|c_+|=|c_-|$), there is a bifurcating
-  stationary branch $f_r^{\mathrm{sw}}$ with amplitude
-  $\norm{v_r^{\mathrm{sw}}}_2^2 = \frac{855}{3134}\delta + o(\delta)$ and strictly smaller
-  gain
-  \[
-    -\mathcal{D}_{2,r}(f_r^{\mathrm{sw}}) = \frac{285}{12536}\,\delta^2 + o(\delta^2)
-    < \frac{19}{344}\,\delta^2 + o(\delta^2).
-  \]
-  Every standing-wave critical point is a saddle point of $\mathcal{D}_{2,r}$, unstable
-  in the chiral symmetry-breaking direction $|c_+|^2 - |c_-|^2$ (with negative curvature
-  $-4B = -\frac{1844}{2565}$ at quartic order).
-\end{enumerate}
-\end{theorem}
-
-\begin{table}[ht]\centering
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}lcccc@{}}\toprule
-Dimension & $\rho_d$ & $\alpha_d = -a_d'(\rho_d)$ & $\beta_d$ (reduced quartic) & Gain $-\mathcal{D}_{d,r}/\delta^2$ \\\midrule
-$d=1$ & $10$ & $\frac{1}{10} = 0.1$ & $\frac{2238}{1925} \approx 1.1626$ & $\frac{77}{35808} \approx 0.002150$ \\
-$d=2$ (chiral) & $6$ & $\frac{1}{6} \approx 0.1667$ & $\frac{43}{342} \approx 0.1257$ & $\frac{19}{344} \approx 0.055233$ \\
-$d=2$ (standing) & $6$ & $\frac{1}{6} \approx 0.1667$ & $\frac{1567}{5130} \approx 0.3055$ & $\frac{285}{12536} \approx 0.022735$ \\
-$d=3$ & $4\sqrt{7}-6$ & $\frac{28}{361}+\frac{37\sqrt{7}}{1083} \approx 0.1680$ & $\approx 0.087075$ & $\approx 0.080988$ \\
-$d=4$ & $2\sqrt{15}-4$ & $\frac{15}{121}+\frac{19\sqrt{15}}{484} \approx 0.2760$ & $\approx 0.002441$ & $\approx 7.803175$ \\\bottomrule
-\end{tabular}
-\caption{Exact bifurcation constants for $r = \rho_d + \delta$ ($\delta \downarrow 0$).
-Closed algebraic expressions for $\beta_3, \beta_4$ and the gains in $d=3,4$ are given in
-Section~\ref{sec:d34}.}\label{tab:constants}
-\end{table}
-
-\begin{remark}[Approach to the $d=5$ saddle transition]
-Notice that the reduced quartic coefficient $\beta_d$ decreases rapidly with dimension,
-from $\beta_1 \approx 1.163$ and $\beta_2^{\mathrm{ch}} \approx 0.126$ to
-$\beta_3 \approx 0.0871$ and $\beta_4 \approx 0.00244$. This near-vanishing in $d=4$
-foreshadows the sign change in $d=5$ ($\rho_5 = 10/3$), where \cite{Fei2026} showed that
-Gaussians are saddle points already at the threshold.
-\end{remark}
-
-\section{Common Framework: Lens Transform, Normal Slice, and Uniform Reduction}\label{sec:framework}
-
-\subsection{Lens transform and symmetries}
-Let $H_{\mathrm{osc}} = \frac{1}{2}(-\Delta + |y|^2)$ on $L^2(\R^d)$, with oscillator
-level decomposition $f = \sum_{n\ge 0} f_n$. By \cite[Proposition~2.2]{GNO}, for every
-admissible $(q,r)$ the lens transform $t = \tan\theta$, $y = x\cos\theta$ yields
-\begin{equation}\label{eq:lens}
-  S_{d,q,r}(f)^q = \int_{-\pi/2}^{\pi/2} \norm{U_f(\theta)}_{L^r(\R^d)}^q \, d\theta,
-  \qquad U_f(\theta) = \sum_{n\ge 0} e^{in\theta} f_n.
-\end{equation}
-Since $f_n(-y) = (-1)^n f_n(y)$, the integrand is $\pi$-periodic, so $\mathcal{D}_{d,r}$
-is invariant under oscillator rotations $R_\phi : f_n \mapsto e^{in\phi} f_n$, as well as
-spatial rotations $O(d)$, complex conjugation, and the $\G_d$-symmetries.
-We denote the normalized time average by
-$\langle F \rangle = \frac{1}{\pi}\int_{-\pi/2}^{\pi/2} F(\theta)\,d\theta$ and the
-Gaussian expectation by $\E_r[g] = \int_{\R^d} g(y)\,\psi_0(y)^r\,dy / \int_{\R^d}\psi_0^r$.
-By spatial parity, every non-vanishing spatial integral of oscillator eigenfunctions has
-even total level, so its time average vanishes unless its total signed frequency is zero
-(the selection rule of \cite[Lemma~2.1]{Wrona2026}).
-
-\subsection{Normal slice and spectral gap}
-The tangent space to $\G_d$ at $\psi_0$ is
-$T_{\psi_0}\G_d = \spanC\{\psi_0,\, y_1\psi_0, \dots, y_d\psi_0,\, (|y|^2 - \frac{d}{2})\psi_0\}$.
-By the implicit function theorem and Gaussian overlap decay (as in \cite[Lemma~2.3]{Wrona2026}),
-every $f$ sufficiently close to $\psi_0$ has a unique nearest Gaussian $G_f \in \G_d$,
-and a continuous family of $\G_d$-symmetries $A_f$ transports $f$ into the normal slice
-$A_f f = \psi_0 + h$ with $h \perp T_{\psi_0}\G_d$.
-
-Decompose the slice as
+\begin{proposition}[Profiles and standing wave]\label{prop:profiles}
+Choose the unit null mode $e=GP/\norm{GP}_2$ from the column headed $P$ below,
+where $X=|x|^2$, $x_+=x_1+i x_2$, $\nu=d/2-1$ and $L_j^\nu$ is a
+generalized Laguerre polynomial. Let $\chi=GD/\norm{GD}_2$. Then
 \[
-  h = v + w, \qquad v \in \mathcal{K}_d, \qquad w \in \mathcal{M}_d^\perp := (T_{\psi_0}\G_d \oplus \mathcal{K}_d)^\perp.
+\begin{array}{c|ccc}
+d &P&D& b_d\\ \hline
+1&x(3/2-X)&-L_3^{-1/2}(X)&37\sqrt5/77\\
+2&x_+(2-X)&x_+^2 L_2^2(X)&11\sqrt3/19\\
+3&L_2^\nu(X)&L_4^\nu(X)&\sqrt{70}\,\tau_3/10\\
+4&L_2^\nu(X)&L_4^\nu(X)&\sqrt5\,\tau_4/3
+\end{array}
 \]
-On the slice, the quadratic form of $\mathcal{D}_{d,r}$ at $\psi_0$ is diagonal in the
-Hermite/Laguerre eigenbasis \cite{GNO}, with eigenvalues
-\begin{equation}\label{eq:hessian-eig}
-  a_{k,\ell}(d,r) = \frac{q_d(r)}{2}\left[
-    1 - \frac{r}{2}\E_r[|P_{k,\ell}|^2] + \frac{r - q_d(r)}{2}\,\delta_{\ell,0}\,\bigl(\E_r[P_{k,0}]\bigr)^2
-  \right],
-\end{equation}
-where $P_{k,\ell}\psi_0$ is the normalized eigenfunction of radial degree $k$ and
-spherical harmonic degree $\ell$. At $r = \rho_d$, $a_d(\rho_d) = 0$ on $\mathcal{K}_d$,
-while on $\mathcal{M}_d^\perp$ there is a uniform spectral gap $\gamma_d > 0$
-(proved in \cite{GNO,Wrona2026,Fei2026}). By continuity of the spectrum in $r$, there
-exist $\delta_1 > 0$ and $\gamma_d' > 0$ such that for all $r \in [\rho_d - \delta_1, \rho_d + \delta_1]$,
-\begin{equation}\label{eq:uniform-gap}
-  \langle w, \mathcal{H}_{d,r} w \rangle \ge \gamma_d' \norm{w}_2^2 \qquad
-  \text{for all } w \in \mathcal{M}_d^\perp,
-\end{equation}
-where $\langle h, \mathcal{H}_{d,r} h \rangle$ denotes the quadratic form of $\mathcal{D}_{d,r}$
-at $\psi_0$.
-
-\subsection{$C^2$ Lyapunov--Schmidt reduction and uniform fourth-order expansion}
-For $d=1$ we have $q_1(10) = 5 > 4$, so $\mathcal{D}_{1,r}$ is uniformly $C^{4,1/2}$ on
-a neighborhood of $\psi_0$ in $L^2(\R)$ \cite[Section~6]{Wrona2026}.
-For $d \in \{2,3,4\}$, however, $q_d(\rho_d) \in (2, 3]$ and $r > 3$: the functional
-$\mathcal{D}_{d,r}$ is \emph{not} $C^4$ on $L^2(\R^d)$, because the Strichartz inequality
-controls only $L^{q_d(r)}_\theta L^r_y$.
-Nevertheless, because $q_d(r) > 2$ and $r > 3$ on $[\rho_d - \delta_1, \rho_d + \delta_1]$,
-the functional $\mathcal{D}_{d,r}$ is uniformly $C^2$ on a fixed ball around $\psi_0$ in
-$L^2(\R^d)$.
-
-\begin{proposition}[Uniform reduction to $\mathcal{K}_d$]\label{prop:reduction}
-Let $d \in \{1,2,3,4\}$. There exist $\eta_0, \delta_1 > 0$ such that for every
-$r \in [\rho_d - \delta_1, \rho_d + \delta_1]$ and every $v \in \mathcal{K}_d$ with
-$\norm{v}_2 \le \eta_0$:
-\begin{enumerate}
-  \item There is a unique minimizer $w = W_r(v)$ of $w \mapsto \mathcal{D}_{d,r}(\psi_0 + v + w)$
-  in $\{w \in \mathcal{M}_d^\perp : \norm{w}_2 \le \eta_0\}$. It solves
-  $\nabla_w \mathcal{D}_{d,r}(\psi_0 + v + W_r(v)) = 0$, depends $C^1$-smoothly on $v$,
-  is equivariant under all symmetries preserving $\mathcal{K}_d$, and satisfies
-  \begin{equation}\label{eq:W-asymp}
-    W_r(v) = w_{\mathrm{opt},r}(v) + o_{L^2}(\norm{v}_2^2), \qquad
-    w_{\mathrm{opt},r}(v) := -\tfrac{1}{2}\mathcal{H}_{d,r}^{-1}\mathcal{B}_{d,r}(v),
-  \end{equation}
-  uniformly in $r$, where $\mathcal{B}_{d,r} : \mathcal{K}_d \to E_d'$ is the resonant
-  quadratic coupling into oscillator level $6$ ($d=1,2$) or radial level $8$ ($d=3,4$).
-  \item The reduced functional $\Psi_{d,r}(v) := \mathcal{D}_{d,r}(\psi_0 + v + W_r(v))$
-  satisfies the uniform fourth-order expansion
-  \begin{equation}\label{eq:Psi-exp}
-    \Psi_{d,r}(v) = a_d(r)\norm{v}_2^2 + D_{\mathrm{eff},d,r}(v) + R_{d,r}(v),
-    \qquad |R_{d,r}(v)| = o(\norm{v}_2^4)
-  \end{equation}
-  as $\norm{v}_2 \to 0$, uniformly for $r \in [\rho_d - \delta_1, \rho_d + \delta_1]$,
-  where $D_{\mathrm{eff},d,r}(v) = \mathcal{Q}_{4,d,r}(v) - \frac{1}{2}\langle \mathcal{B}_{d,r}(v), \mathcal{H}_{d,r}^{-1}\mathcal{B}_{d,r}(v) \rangle$
-  is continuous in $r$.
-\end{enumerate}
+where $\tau_3,\tau_4$ are given in \eqref{eq:tau}. A representative
+of the maximizing orbit has the expansion
+\[
+ f_r=G+R_r e+b_dR_r^2\chi+O_{L^2}(\delta^{3/2}).
+\]
+For $d=1,3,4$ an oscillator rotation interchanges $\pm e$.
+In $d=2$ reflection
+interchanges the two chiralities. The standing wave has equal circular
+moduli. Writing $R_{\rm sw}$ for its null amplitude, we have
+\[
+ R_{\rm sw}^2=\frac{855}{3134}\delta+O(\delta^2),\qquad
+ J_r(f_{\rm sw})-1=\frac{285}{12536}\delta^2+O(\delta^3).
+\]
 \end{proposition}
 
+\begin{table}[ht]
+\centering
+\caption{Leading coefficients in the unit null coordinate. The gain
+is for the $q$th power of the normalized quotient. The last two rows
+give rounded values of the exact expressions in Theorem~\ref{thm:branch}.}
+\label{tab:branches}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+$d$ & Mode & Quartic & $\lim R^2/\delta$ & $\lim (J_r-1)/\delta^2$\\
+\midrule
+1 & odd & $2238/1925$ & $385/8952$ & $77/35808$\\
+2 & chiral & $43/342$ & $57/86$ & $19/344$\\
+2 & standing & $1567/5130$ & $855/3134$ & $285/12536$\\
+3 & radial & $0.087075$ & $0.964417$ & $0.080988$\\
+4 & radial & $0.002441$ & $56.543611$ & $7.803175$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sharp stability at two scales}
+Let $s(f)=\dist_2(f,\M_r)/\norm f_2$ and $E_r(f)=J_r^*-J_r(f)$.
+The deficit $E_r$ measures the loss from the
+new branches. We first minimize its quotient by $s^2$ in a fixed
+neighborhood, then take the small-distance limit at fixed $r$.
+
+\begin{theorem}[Sharp two-scale stability]\label{thm:sharp}
+After reducing $\eta,\delta_0$ if necessary, there is $c>0$, uniform for
+$0<\delta<\delta_0$, such that all nonzero complex $f$ with $g(f)<\eta$
+satisfy
+\begin{equation}\label{eq:tube}
+ E_r(f)\ge B_r s(f)^2+c\,g(f)^2s(f)^2,\qquad
+ B_r=\frac{J_r^*-1}{s(G)^2}.
+\end{equation}
+Thus $B_r$ is the best quadratic coefficient in the fixed Gaussian
+neighborhood, attained at every Gaussian and nowhere else off $\M_r$.
+Moreover, with the limit taken at each fixed $r$,
+\[
+ L_r=\liminf_{\substack{s(f)\to0\\s(f)>0}}
+               \frac{E_r(f)}{s(f)^2},
+\]
+one has
+\begin{equation}\label{eq:four}
+ B_r=\tfrac12\alpha_d\delta+O(\delta^2),\qquad
+ L_r=2\alpha_d\delta+O(\delta^2),\qquad
+ \frac{L_r}{B_r}=4+O(\delta).
+\end{equation}
+In particular $E_r(f)\ge c'(\delta s(f)^2+s(f)^4)$ on the fixed tube
+for a uniform $c'>0$.
+\end{theorem}
+
+\begin{theorem}[Exact normal Hessian and first correction]\label{thm:firstcorrection}
+Let $f_b=G+b+P_r(b)$ with $b\in RA_0$. For every sufficiently small fixed
+$\delta>0$, the branch cone is a local $C^1$ embedded manifold near $f_b$;
+the kernel of the full real Hessian of $F=1-J_r$ at $f_b$ is precisely its
+tangent space. Moreover
+\begin{equation}\label{eq:exactL}
+ L_r=\frac{\norm{f_b}_2^2}{2}
+ \inf_{\substack{\norm h_2=1\\h\perp_{\R}T_{f_b}\M_r}}F''(f_b)[h,h].
+\end{equation}
+With $k_d$ as in Theorem \ref{thm:branch}, let $e$ be a unit pure null
+direction, let $A_2(e)$ be the homogeneous quadratic graph coefficient at
+$r=\rho$, and write $q_2=\norm{A_2(e)}_2^2$. Let $\ell_d$ be the sextic
+coefficient of the reduced deficit $H_\rho(te)=F_\rho(te,P_\rho(te))$
+in the unit null coordinate. Then
+\begin{equation}\label{eq:firstcorrection}
+ \frac{L_r}{B_r}
+ =4+\kappa_d\delta+o(\delta),\qquad
+ \kappa_d=\frac{2\alpha_d}{k_d}\left(1-3q_2+\frac{\ell_d}{k_d}\right).
+\end{equation}
+The constants $\kappa_d$ are strictly negative for each $d=1,2,3,4$.
+Their values, with the exact algebraic expressions specified in
+Section \ref{sec:sextic}, are
+\[
+\begin{array}{c|r}
+ d&\kappa_d\\ \hline
+ 1&-79414352/203545727\ \simeq-0.3901548471\\
+ 2&-107518496/59125473\ \simeq-1.8184800991\\
+ 3&\simeq-7.0126367926\\
+ 4&\simeq-1005.7773286768
+\end{array}
+\]
+Thus $L_r/B_r<4$ for every sufficiently small positive $\delta$ in
+each of the four dimensions.
+\end{theorem}
+
+\begin{theorem}[Sharp limiting crossover profile]\label{thm:profile}
+For $p\in[0,\infty)$ define
+\[
+ C_d(p)=\inf\liminf_{n\to\infty}
+   \frac{E_{r_n}(f_n)}{k_d R_{r_n}^2s(f_n)^2},
+\]
+where the infimum is over $\delta_n\downarrow0$, $s(f_n)>0$, and
+$g(f_n)/R_{r_n}\to p$. Then
+\[
+ C_d(p)=(p+1)^2\quad(d=1,3,4),
+\]
+whereas, writing $\gamma=3688/645$,
+\begin{equation}\label{eq:profile}
+ C_2(p)=\min\left\{(p+1)^2,\,
+       \frac{(p^2-1)^2+\gamma p^4/4}{p^2+1-\sqrt2 p}\right\}.
+\end{equation}
+
+\end{theorem}
+
+\begin{corollary}[Ordinary and squared quotients]\label{cor:normalization}
+Let $\phi(x)=x^\sigma$, with $\sigma=1/q$ or $2/q$, and put
+\[
+ E_\phi(f)=\phi(J_r^*)-\phi(J_r(f)),\qquad
+ B_\phi=\frac{\phi(J_r^*)-\phi(1)}{s(G)^2}.
+\]
+The estimate \eqref{eq:tube} holds for $E_\phi,B_\phi$ with a uniform
+positive margin constant. In both normalizations the Gaussian attains
+the sharp constant $B_\phi$. The infinitesimal constant is
+$L_\phi=\phi'(J_r^*)L_r$, and the first correction $\kappa_d$ in
+\eqref{eq:firstcorrection} is unchanged.
+\end{corollary}
+
+Theorem~\ref{thm:branch} and Proposition~\ref{prop:profiles} follow
+from the reduction in Section~\ref{sec:reduction} and the classification
+in Section~\ref{sec:branches}. Section~\ref{sec:tube} proves
+Theorem~\ref{thm:sharp}. Sections~\ref{sec:normalHess} and~\ref{sec:sextic}
+give the first correction. Sections~\ref{sec:profile} and~\ref{sec:norm}
+treat intermediate distances and other powers of the quotient.
+Section~\ref{sec:verification} describes the computational checks.
+All sharpness assertions are local to the Gaussian cone.
+
+\section{The normal slice and differentiated reduction}\label{sec:reduction}
+
+Write $U_T=e^{iT\mathcal N}$ with
+$\mathcal N=(-\Delta+|x|^2-d)/2$. Write $f_j$ for the projection onto oscillator level $j$.
+The lens identity \cite[Proposition 2.2]{GNO}, with $t=\tan T$, gives
+\[
+ \norm{Sf}_{L^q_tL^r_x}^q
+   =\int_{-\pi/2}^{\pi/2}\norm{U_T f}_r^q\,\dd T,\qquad
+ U_T f=\sum_{j\ge0}e^{ijT}f_j .
+\]
+The norm is $\pi$-periodic since $U_{T+\pi}f(x)=U_Tf(-x)$.
+We use $\Av$ for the mean on a full $2\pi$ period. Hence
+$J_r(f)=\Av\norm{U_Tf}_r^q/(\norm G_r^q\norm f_2^q)$.
+A time shift proves invariance under oscillator rotations.
+For a finite Hermite expansion the mean extracts its zero Fourier
+coefficient. This selection rule will isolate the resonant modes.
+Take real derivatives on the complex $L^2$ space and set
+\[
+ F_r(v,w)=1-J_r(G+v+w),\qquad v\in K,\ w\in W.
+\]
+We use a fixed closed interval $I$ about $\rho$ sufficiently small that
+all pairs are admissible and $q,r>2+\beta$ throughout, where $\beta=1/8$.
+For example, at the four-dimensional threshold
+$q-2=(\sqrt{15}-3)/6>1/8$. This small margin suffices throughout.
+The Gaussian is critical for every $r$ in this interval.
+The Hessian at the Gaussian is diagonal on the oscillator-angular
+decomposition by \cite[Proposition 2.11]{GNO}. The sole null modes at
+$\rho$ are the indicated level-$3$ modes (dimensions one and two) and
+radial level-$4$ modes (dimensions three and four).
+On a normal mode $GP$ of positive level with $\norm{GP}_2=1$,
+the quadratic form $\tfrac12 F''(G)$ takes the value
+\[
+ \frac q2\left(1-\frac r2\mathsf M_{2/r}(|P|^2)
+              +\frac{r-q}{2}|\mathsf M_{2/r}(P)|^2\right),
+ \qquad \dd\mathsf M_\lambda=(\pi\lambda)^{-d/2}e^{-|x|^2/\lambda}\dd x .
+\]
+Here a mode has fixed radial and angular degrees.
+The complementary spectral gap is uniform in oscillator degree.
+The radial indices $k\ge4$ are controlled by \cite[(3.5)]{GNO},
+the remaining radial modes by the explicit comparisons there, and
+the nonradial modes by \cite[Lemma 3.1 and Remark 3.2]{GNO}.
+For the odd/even decomposition in dimension one, the angular degree is
+only zero or one. Below, subscripts $v,w$ denote partial derivatives
+of $F_r$ at the indicated point, with $r$ implicit. At threshold
+$F_{ww}(0,0)$ is bounded below by a
+strictly positive constant and $F_{vw}(0,0)=0$ for nearby $r$.
+
+\begin{lemma}[Uniform Hessian control]\label{lem:holder}
+On a fixed small normal ball the full real Hessians of $F_r$ satisfy
+\[
+ \norm{F_r''(h)-F_r''(\widetilde h)}_{\rm op}
+       \le C\norm{h-\widetilde h}_2^\beta
+\]
+uniformly in $r\in I$. They are continuous in operator norm at the
+origin as $r$ varies. In particular the complementary gap persists
+uniformly for $r$ near $\rho$.
+\end{lemma}
 \begin{proof}
-Since $\mathcal{D}_{d,r}$ is uniformly $C^2$ on a fixed ball around $\psi_0$ and
-$D^2_{ww}\mathcal{D}_{d,r}(\psi_0) = 2\mathcal{H}_{d,r} \ge 2\gamma_d' I$ on
-$\mathcal{M}_d^\perp$, the map $w \mapsto \mathcal{D}_{d,r}(\psi_0 + v + w)$ is uniformly
-strongly convex on $\{\norm{w}_2 \le \eta_0\}$ for $\norm{v}_2 \le \eta_0$ small.
-Since $\nabla_w\mathcal{D}_{d,r}(\psi_0 + v) = O(\norm{v}_2^2)$ (the linear term vanishes
-by orthogonality to $\mathcal{K}_d$), the Banach contraction principle / $C^1$ implicit
-function theorem yields a unique $C^1$ solution $W_r(v)$ with $\norm{W_r(v)}_2 = O(\norm{v}_2^2)$
-uniformly in $r$. Uniqueness implies equivariance.
+For $\mathcal H(u)=(\int |u|^r)^{q/r}$, differentiation of
+$\int |u|^r$ shows that its derivatives through order two have operator
+bounds $C\norm u_r^{r-j}$. The difference of the scalar second
+derivative densities is bounded by
+$C|u-\widetilde u|^\beta(|u|+|\widetilde u|)^{r-2-\beta}$.
+H\"older's inequality and the scalar outer-power chain rule on
+norm-comparable unit annuli therefore give
+\[
+ \norm{\mathcal H''(u)-\mathcal H''(\widetilde u)}_{\operatorname{Bil}(L^r)}
+ \le C\norm{u-\widetilde u}_r^\beta
+       (\norm u_r+\norm{\widetilde u}_r)^{q-2-\beta}.
+\]
+If the difference is comparable to the sum of the norms, use the
+two individual bounds instead. On the comparable annulus the first
+two derivatives of the inner integral and the outer-power factors
+satisfy the required bounds; homogeneity rescales the result and
+extends it through zero. All constants are uniform on $I$.
+In time apply H\"older with exponents $q/\beta$,
+$q/(q-2-\beta)$, $q,q$ to the difference, norm-sum and two arbitrary
+test factors. Uniform Strichartz bounds on $I$ follow by mixed-norm
+interpolation on a slightly larger compact interval. The mass factor
+is smooth near $G$.
 
-To establish \eqref{eq:W-asymp}--\eqref{eq:Psi-exp} without $C^4$ regularity when
-$q_d(r) \in (2,3]$, we use the good/bad time decomposition of \cite[Lemma~10.1]{Wrona2026}.
-Fix $\varepsilon_1 > 0$ small and split $(-\pi/2,\pi/2) = E_{\mathrm{good}} \cup E_{\mathrm{bad}}$,
-where $E_{\mathrm{bad}} = \{\theta : \norm{U_w(\theta)}_r > \varepsilon_1\}$.
-Since $v \in \mathcal{K}_d$ is a finite linear combination of Hermite/Laguerre functions,
-$\norm{U_v(\theta)}_r \le C_0 \norm{v}_2$ uniformly in $\theta$ and $r$.
-On $E_{\mathrm{bad}}$, the Strichartz inequality yields
-$\int_{E_{\mathrm{bad}}} \norm{U_w(\theta)}_r^{q_d(r)}\,d\theta \le C \norm{w}_2^{q_d(r)}$,
-which is $o(\norm{w}_2^2)$ uniformly in $r$ because $q_d(r) > 2$.
-On $E_{\mathrm{good}}$, we have $\norm{U_h(\theta)}_r \le C_0\norm{v}_2 + \varepsilon_1$,
-and the scalar function $s \mapsto |1 + s|^r$ is $C^\infty$ on $|s| < 1/2$.
-Splitting spatially into $|U_h| \le \frac{1}{2}\psi_0$ and $|U_h| > \frac{1}{2}\psi_0$,
-the tail is bounded by $C\int_{|U_v| > \psi_0/4}|U_v|^r + C\int |U_w|^r$: the first term is
-exponentially small in $\norm{v}_2^{-1/2}$ (since $v \in \mathcal{K}_d$ is a fixed
-polynomial times $\psi_0$), while on $E_{\mathrm{good}}$ the second satisfies
-$\norm{U_w(\theta)}_r^r \le \varepsilon_1^{r - q_d(r)}\norm{U_w(\theta)}_r^{q_d(r)}$
-(as $r > q_d(r) > 2$, even when $r = \rho_4 < 4$), whose $\theta$-integral is
-$O(\norm{w}_2^{q_d(r)})$. This gives
-the fourth-order expansion in $(v, w)$ with remainder
-$O(\norm{v}_2^5 + \norm{v}_2^3\norm{w}_2 + \norm{v}_2\norm{w}_2^2 + \norm{w}_2^{q_d(r)})$
-uniformly in $r$.
-Evaluating at $w = W_r(v)$ (which satisfies $\norm{W_r(v)}_2 = O(\norm{v}_2^2)$) and
-completing the square in $w$ yields both \eqref{eq:W-asymp} and \eqref{eq:Psi-exp},
-since $\norm{w}_2^{q_d(r)} = O(\norm{v}_2^{2q_d(r)}) = o(\norm{v}_2^4)$ as $2q_d(r) > 4$.
+For continuity in $r$, mixed-norm H\"older interpolation shows that
+$\log\norm{Sf}_{L_t^qL_x^r}$ is convex in $1/r$ along the admissible line.
+For $f$ in a small $L^2$ ball about $G$ this function is uniformly
+bounded above and below on a slightly larger interval by the
+Strichartz bound and reverse triangle inequality.
+Thus the normalized values vary uniformly continuously on an
+interior interval. For any unit real test direction the centered second
+difference with step $h$ approximates the Hessian quadratic form with
+uniform error $O(h^\beta)$. First vary the parameter at fixed step and
+then take the step small. Polarization gives operator-norm continuity.
 \end{proof}
 
-\section{Chiral Pattern Selection in Dimension Two ($r = 6 + \delta$)}\label{sec:d2}
+By the gap, the map $w\mapsto F_r(v,w)$ is uniformly strongly convex on
+a fixed sufficiently small product ball. The equation $F_w=0$ gives
+a unique local solution $w=P_r(v)$ by a uniform implicit function or
+contraction argument, using the bounded inverse of $F_{ww}(0,0)$.
+The graph is $C^1$ and equivariant. Set $H_r(v)=F_r(v,P_r(v))$.
+Then $H_r$ is $C^2$ by the envelope derivative identity and
+\begin{align}
+ F_r(v,w)&\ge H_r(v)+c_0\norm{w-P_r(v)}_2^2,\label{eq:gap}\\
+ H_r''&=F_{vv}-F_{vw}F_{ww}^{-1}F_{wv}\label{eq:schur}
+\end{align}
+where the derivatives in \eqref{eq:schur} are evaluated at $(v,P_r(v))$.
 
-In $d=2$, we have $q_2(r) = \frac{2r}{r-2}$ and $\rho_2 = 6$, $q_2(6) = 3$.
-By \eqref{eq:hessian-eig} (cf.\ \cite[Section~3]{GNO} and \cite[Section~8]{Wrona2026}),
-the eigenvalue on $\mathcal{K}_2 = \spanC\{e_{1,1}, e_{1,-1}\}$ is
-\begin{equation}\label{eq:d2-eig}
-  a_{1,\pm 1}(2,r)
-  = \frac{q_2(r)}{2} \left(-\frac{(r-2)(r-6)}{r^2}\right)
-  = -\frac{r-6}{r}.
+\begin{lemma}[Finite-direction jet recovery]\label{lem:jets}
+There are homogeneous real quartic and sextic forms $Q_r,S_r$ on $K$,
+whose coefficients vary real analytically in $r$, such that, uniformly
+for $r$ near $\rho$ and $t=|v|$ small,
+\begin{equation}\label{eq:jet}
+ \norm{D^j[H_r(v)-a(r)t^2-Q_r(v)-S_r(v)]}
+       \le C t^{7-j},\qquad j=0,1,2.
 \end{equation}
-Hence for $r = 6 + \delta$,
-\[
-  a_{1,\pm 1}(2, 6+\delta) = -\frac{\delta}{6} + O(\delta^2), \qquad \alpha_2 = \frac{1}{6}.
-\]
-At $r = 6$, the reduced quartic form on $\mathcal{K}_2$ was computed in exact rational
-arithmetic in \cite[Proposition~10.2]{Wrona2026}:
-\[
-  D_{\mathrm{eff},2,6}(c_1,c_2)
-  = A\bigl(|c_1|^2 + |c_2|^2\bigr)^2 + B\bigl|c_1^2 + c_2^2\bigr|^2,
-  \qquad A = \frac{43}{342}, \qquad B = \frac{461}{2565}.
-\]
-In the chiral basis $v = c_+ e_{1,1} + c_- e_{1,-1}$, where $c_1 = \frac{c_+ + c_-}{\sqrt{2}}$
-and $c_2 = \frac{i(c_+ - c_-)}{\sqrt{2}}$, we have $|c_1|^2 + |c_2|^2 = |c_+|^2 + |c_-|^2$
-and $c_1^2 + c_2^2 = 2c_+ c_-$, so
-\begin{equation}\label{eq:d2-chiral-form}
-  \Psi_{2,6+\delta}(c_+,c_-)
-  = -\frac{\delta}{6}\bigl(|c_+|^2 + |c_-|^2\bigr)
-    + A\bigl(|c_+|^2 + |c_-|^2\bigr)^2
-    + 4B\,|c_+|^2 |c_-|^2
-    + o\bigl(\delta(|c_+|^2+|c_-|^2) + (|c_+|^2+|c_-|^2)^2\bigr).
-\end{equation}
+In addition $P_r(v)=O(t^2)$ and $DP_r(v)=O(t)$.
+The quartic $Q_r$ is exactly the optimized quartic obtained by
+eliminating the quadratic complement correction.
+\end{lemma}
+\begin{proof}
+We first establish a finite-graph expansion in full operator norms.
+Suppose $A(v)$ is a polynomial in the real null coordinates with
+finite Hermite range and $A(0)=0$. The lens input
+$U_T(G+v+A(v))=G(1+B)$ has $B$ polynomial in $x,v,\overline v$
+and finitely many integer time harmonics, and $B=0$ at $v=0$.
+For any fixed Taylor order choose $\epsilon>0$ smaller than the
+reciprocal of twice the largest spatial polynomial degree. On
+$|x|\le t^{-\epsilon}$ the input satisfies $|B|\le 1/2$ for small $t$.
+Expand the scalar factors there. For $j=0,1,2$, the real
+derivative densities of the spatial integral have remainders, after
+multiplying by $G^{r-j}$, controlled by fixed polynomials times any
+prescribed Taylor power of $t$. They are estimated in
+$L^{r/(r-j)}_x$, the dual norm for $j$ test factors. Outside the cutoff
+the derivative densities are bounded by
+$C|G(1+B)|^{r-j}$; these and every fixed Taylor polynomial have
+Gaussian tails smaller than any fixed power of $t$.
+The spatial integral stays uniformly close to its positive Gaussian
+value. The outer power and its first two derivatives therefore admit
+corresponding expansions. H\"older's inequality in time and the uniform
+Strichartz bound give the resulting value, gradient and Hessian
+expansions in absolute, linear and bilinear operator norms, with two
+arbitrary $L^2$ test directions in the Hessian. The smooth mass factor
+is treated in the same way. The cutoff enters only in the estimates.
 
-\begin{proof}[Proof of Theorem~\ref{thm:chiral}]
-Rescale $(c_+, c_-) = \sqrt{\delta}\,(\tilde{c}_+, \tilde{c}_-)$ and define
-\[
-  \widetilde{\Psi}_\delta(\tilde{c}_+, \tilde{c}_-)
-  := \frac{1}{\delta^2}\Psi_{2,6+\delta}(\sqrt{\delta}\,\tilde{c}_+, \sqrt{\delta}\,\tilde{c}_-).
-\]
-By \eqref{eq:d2-chiral-form}, as $\delta \downarrow 0$, $\widetilde{\Psi}_\delta$ converges
-uniformly on compact subsets of $\C^2$ to the exact quartic polynomial
-\[
-  \widetilde{\Psi}_0(\tilde{c}_+, \tilde{c}_-)
-  = -\frac{1}{6}\bigl(|\tilde{c}_+|^2 + |\tilde{c}_-|^2\bigr)
-    + A\bigl(|\tilde{c}_+|^2 + |\tilde{c}_-|^2\bigr)^2
-    + 4B\,|\tilde{c}_+|^2 |\tilde{c}_-|^2.
-\]
+The coefficient of a given degree of a gradient paired with a
+free test has finitely many time harmonics. The time average selects
+only those oscillator levels in the Riesz vector, each finite
+dimensional; this follows first on finite sums and then by the bounded
+pairing. The mass-gradient coefficients are also finite Hermite.
+For such finite graphs the formal parameter differentiation of each
+gradient coefficient gives the corresponding chain-rule coefficient of
+the Hessian acting on the graph derivative. On the inner region this
+is the ordinary chain rule for Taylor coefficients. On the complement
+the two remainders decay faster than any power of $t$. The argument uses only two
+derivatives of the functional on $L^2$.
 
-\emph{1. Chiral branch.}
-Since $A > 0$ and $B > 0$, we have $4B|\tilde{c}_+|^2|\tilde{c}_-|^2 \ge 0$, with equality
-iff $\tilde{c}_+ = 0$ or $\tilde{c}_- = 0$. Therefore $\widetilde{\Psi}_0$ attains its
-strict global minimum on $\C^2$ precisely on the two circles
+Construct
 \[
-  \mathcal{C}_+ = \Bigl\{(\tilde{c}_+, 0) : |\tilde{c}_+|^2 = \frac{1}{12A} = \frac{57}{86}\Bigr\},
-  \qquad
-  \mathcal{C}_- = \Bigl\{(0, \tilde{c}_-) : |\tilde{c}_-|^2 = \frac{57}{86}\Bigr\},
+ A=A_{\le M}=A_2+\cdots+A_M,\qquad
+ A_j=-F_{ww}(0,0)^{-1}[F_w(v,A_{<j}(v))]_j,
 \]
-with minimum value
+where brackets take the homogeneous Taylor coefficient of degree $j$.
+The first two residual degrees vanish by criticality and the zero
+mixed Hessian. Thus the initial residual is $O(t^2)$, as needed for
+the graph construction. The induction closes in finite oscillator
+range since the inverse preserves levels. Integration of $F_{ww}$
+from $A_{<j}$ to $A_{<j}+A_j$ cancels degree $j$ by its value at the
+origin; its $o(t^j)$ error and existence of the integer-power
+expansion ensure the claimed cancellation through this degree.
+All coefficients are bounded and real analytic in $r$: the
+finite scalar coefficients involve Gaussian polynomial moments,
+scalar powers and binomial coefficients analytic for nearby
+exponents, followed by inversion of finite matrices with positive
+gap. Hence, for arbitrary fixed $M$,
 \[
-  \min_{\C^2}\widetilde{\Psi}_0 = -\frac{1}{144A} = -\frac{19}{344}.
+ \mathcal R(v):=F_w(v,A(v))=O(t^{M+1}),\qquad
+ D\mathcal R(v)=O(t^M).
 \]
-Expanding $\widetilde{\Psi}_0$ around $(\tilde{c}_+, 0) \in \mathcal{C}_+$ with
-$\tilde{c}_+ = \sqrt{\frac{57}{86}} + s$ ($s \in \R$) and $\tilde{c}_- \in \C$:
-\[
-  \widetilde{\Psi}_0\Bigl(\sqrt{\tfrac{57}{86}}+s,\,\tilde{c}_-\Bigr)
-  = -\frac{19}{344}
-    + \frac{1}{3}s^2
-    + \frac{B}{3A}|\tilde{c}_-|^2
-    + O\bigl(|s|^3 + |\tilde{c}_-|^4\bigr),
-\]
-where $\frac{B}{3A} = \frac{461/2565}{3 \cdot 43/342} = \frac{922}{1935} > 0$.
-Thus $\mathcal{C}_+$ is a strict, nondegenerate local (in fact global) minimum of
-$\widetilde{\Psi}_0$ modulo the $U(1)$ phase symmetry.
+The latter follows from the gradient/Hessian coefficient
+compatibility just proved. Strong convexity gives
+$\norm{P_r-A}\le C\norm{\mathcal R}=O(t^{M+1})$ and hence $P_r=O(t^2)$.
+Since $F_{wv}(v,A)=O(t)$ by the finite expansion and zero cross
+block, Lemma \ref{lem:holder} with $M$ large gives
+$F_{wv}(v,P_r)=O(t)$ and implicit differentiation gives $DP_r=O(t)$.
 
-By $U(1) \times SO(2)$ equivariance of $\Psi_{2,6+\delta}$, the subspace
-$\mathcal{S}_+ = \{c_- = 0\}$ is invariant under $\nabla \Psi_{2,6+\delta}$.
-For any small $\varepsilon > 0$, the compact neighborhood
-$\mathcal{N}_\varepsilon = \{(\tilde{c}_+, \tilde{c}_-) : \bigl||\tilde{c}_+|^2 - \frac{57}{86}\bigr| \le \varepsilon,\, |\tilde{c}_-| \le \varepsilon\}$
-has $\min_{\partial\mathcal{N}_\varepsilon} \widetilde{\Psi}_0 > -\frac{19}{344}$.
-By uniform convergence $\widetilde{\Psi}_\delta \to \widetilde{\Psi}_0$ on
-$\mathcal{N}_\varepsilon$, for all sufficiently small $\delta > 0$ the continuous function
-$\widetilde{\Psi}_\delta$ attains its minimum on $\mathcal{N}_\varepsilon$ at an interior
-point $(\tilde{c}_+^\delta, \tilde{c}_-^\delta)$, which must converge to $\mathcal{C}_+$
-as $\delta \downarrow 0$. Using the $U(1) \times SO(2)$ phase symmetries
-$(c_+, c_-) \mapsto (e^{i(\theta+\varphi)}c_+, e^{i(\theta-\varphi)}c_-)$ to choose
-$c_+^\delta = \sqrt{\delta}\,\tilde{c}_+^\delta > 0$, we obtain a local minimizer
-$f_r^{\mathrm{ch}} = \psi_0 + c_+^\delta e_{1,1} + c_-^\delta e_{1,-1} + W_r(v^\delta)$
-with $(c_+^\delta)^2 = \frac{57}{86}\delta + o(\delta)$, $|c_-^\delta|^2 = o(\delta)$,
-and $-\mathcal{D}_{2,r}(f_r^{\mathrm{ch}}) = \frac{19}{344}\delta^2 + o(\delta^2)$.
-Restricting to the invariant subspace $\mathcal{S}_+ = \{c_- = 0\}$ yields the pure-chiral
-critical branch $f_r^{\mathrm{ch},0} = \psi_0 + a_r^{\mathrm{ch}} e_{1,1} + W_r(a_r^{\mathrm{ch}} e_{1,1})$
-with $(a_r^{\mathrm{ch}})^2 = \frac{57}{86}\delta + o(\delta)$.
-By Proposition~\ref{prop:reduction}, $W_r(v^\delta) = \frac{11\sqrt{3}}{19}(c_+^\delta)^2 e_{2,2} + o_{L^2}(\delta)$
-(using the optimal level-$6$ coupling $\beta = \frac{11\sqrt{3}}{19}$ from \cite[Proposition~10.2]{Wrona2026}).
-Finally, by the normal slice lemma, every perturbation near $f_r^{\mathrm{ch}}$ in
-$L^2(\R^2)$ transports into a slice neighborhood of $f_r^{\mathrm{ch}}$, so
-$f_r^{\mathrm{ch}}$ is a local maximizer of $S_{2,q_2(r),r}(f)/\norm{f}_2$ in $L^2(\R^2)$.
-
-\emph{2. Standing-wave branch and saddle instability.}
-Restrict to the real subspace $c_1 \in \R$, $c_2 = 0$ (equivalently $\tilde{c}_+ = \tilde{c}_- = \frac{x}{\sqrt{2}}$, $x \in \R$).
-This subspace is invariant under complex conjugation and reflection $(y_1,y_2) \mapsto (y_1,-y_2)$,
-so any critical point of $\Psi_{2,6+\delta}$ restricted to this line is a critical point
-of $\Psi_{2,6+\delta}$ on $\C^2$. On this line,
+The Hessian of $F_r(v,A(v))$ equals the Schur expression \eqref{eq:schur}
+evaluated at $A$, plus the two bilinear forms
 \[
-  \widetilde{\Psi}_0\Bigl(\frac{x}{\sqrt{2}},\frac{x}{\sqrt{2}}\Bigr)
-  = -\frac{1}{6}x^2 + (A + B)x^4,
-  \qquad A + B = \frac{43}{342} + \frac{461}{2565} = \frac{1567}{5130}.
+ (D\mathcal R)^* F_{ww}^{-1}D\mathcal R
+       +\ip{\mathcal R}{D^2 A}.
 \]
-This has a strict minimum at $x_*^2 = \frac{1}{12(A+B)} = \frac{855}{3134}$ with value
-$-\frac{1}{144(A+B)} = -\frac{285}{12536}$. By uniform convergence, $\Psi_{2,6+\delta}$
-restricted to $\{c_1 \in \R, c_2 = 0\}$ has a local minimizer $f_r^{\mathrm{sw}}$ with
-amplitude $\frac{855}{3134}\delta + o(\delta)$ and gain $\frac{285}{12536}\delta^2 + o(\delta^2)$.
-
-To prove that $f_r^{\mathrm{sw}}$ is a saddle point (not a local minimizer of
-$\mathcal{D}_{2,r}$), perturb it in the chiral direction at fixed norm $\rho = x^2$:
-set $|\tilde{c}_+|^2 = \frac{\rho}{2} + s$, $|\tilde{c}_-|^2 = \frac{\rho}{2} - s$. Then
-\[
-  \widetilde{\Psi}_0(\tilde{c}_+, \tilde{c}_-)
-  = -\frac{1}{6}\rho + (A+B)\rho^2 - 4B s^2.
-\]
-Since $-4B = -\frac{1844}{2565} < 0$, for any fixed small $s \ne 0$ we have
-$\widetilde{\Psi}_\delta(\sqrt{\frac{\rho}{2}+s}, \sqrt{\frac{\rho}{2}-s}) < \widetilde{\Psi}_\delta(\sqrt{\frac{\rho}{2}}, \sqrt{\frac{\rho}{2}})$
-for all sufficiently small $\delta > 0$. Thus $f_r^{\mathrm{sw}}$ is unstable in the
-chiral symmetry-breaking direction and cannot be a local maximizer of the Strichartz quotient.
+These terms
+are $O(t^{2M})+O(t^{M+1})$. The Schur expressions at $P_r$ and at
+$A$ differ by $O(t^{(M+1)\beta})$ by Lemma \ref{lem:holder} and
+bounded inverses. Choose $M=40$, so $(M+1)\beta=41/8>5$.
+The finite-graph value expansion through order six, with its two
+differentiated remainders, now supplies the expansion of $H_r$ with
+Hessian error $O(t^5)$. Integration along radial segments yields the
+other two error estimates in \eqref{eq:jet}. Odd terms vanish by
+equivariance under an oscillator rotation sending $v$ to $-v$.
+The quadratic correction $A_2$ is precisely the optimizing
+complement shift, which gives the asserted quartic.
 \end{proof}
 
-\section{Exact Pitchfork Bifurcation in Dimensions $d = 1, 3, 4$}\label{sec:d34}
+\section{Bifurcating branches and their profiles}\label{sec:branches}
+\subsection{The crossing eigenvalue and the optimized quartic}
 
-\subsection{Dimension $d = 1$ ($\rho_1 = 10$)}
-For $d=1$, $q_1(r) = \frac{4r}{r-2}$, $a_3(r) = -\frac{r-10}{r}$ ($\alpha_1 = \frac{1}{10}$),
-$\beta_1 = \frac{2238}{1925}$, and $b_1^* = \frac{37\sqrt{5}}{77}$.
-Because $q_1(10) = 5 > 4$, $\mathcal{D}_{1,r}$ is uniformly $C^{4,1/2}$, giving full
-uniqueness and continuity of the bifurcating branch $a_r^2 = \frac{385}{8952}\delta + o(\delta)$
-with gain $\frac{77}{35808}\delta^2 + o(\delta^2)$; this was established in
-\cite[Theorem~6.1]{Wrona2026} and is included in Theorem~\ref{thm:pitchfork} for completeness.
-
-\subsection{Dimensions $d = 3$ ($\rho_3 = 4\sqrt{7}-6$) and $d = 4$ ($\rho_4 = 2\sqrt{15}-4$)}
-For $d \in \{3,4\}$, let $\nu = \frac{d}{2} - 1$ ($\nu = \frac{1}{2}$ for $d=3$, $\nu = 1$
-for $d=4$). The normalized radial oscillator eigenfunctions are
+Write $a(r)$ for the common quadratic coefficient on $K$ and
+$\lambda=2/r$. Throughout this section $t=|v|$ in unit
+coordinates unless a polynomial representative is specified.
+On the odd null modes use $x_1(d/2+1-|x|^2)$ and on radial level four
+use $L_2^{d/2-1}(|x|^2)$, each normalized in $\mathsf M_1$.
+The moments
+$\mathsf M_\lambda |x|^{2j}=\lambda^j(d/2)_j$ give
 \[
-  e_{k,0}(y) = \binom{k+\nu}{k}^{-1/2} L_k^{(\nu)}(|y|^2)\,\psi_0(y) =: P_k(|y|^2)\,\psi_0(y),
+ a(r)=
+ \begin{cases}
+ -(r-\rho)/r,&d=1,2,\\
+ -(r^2+12r-76)/(6r^2),&d=3,\\
+ -(r^2+8r-44)/(4r^2),&d=4.
+ \end{cases}
 \]
-of oscillator level $2k$. Under the Gaussian probability measure $\E_r$, $t = |y|^2$ is
-$\mathrm{Gamma}(\frac{d}{2}, \frac{r}{2})$-distributed, with moments
-$\E_r[t^m] = (\frac{2}{r})^m \prod_{j=0}^{m-1}(\frac{d}{2}+j)$.
+In particular $a(r)=-\alpha_d\delta+O(\delta^2)$.
+The optimized quartic at threshold is $k_d t^4$ for $d=1,3,4$.
+In two dimensions the real and circular values from \cite{WronaThreshold,Fei} give
+\begin{equation}\label{eq:chiralquartic}
+ Q_\rho(v)=\frac{43}{342}\left(t^4+\gamma|z_+z_-|^2\right),
+ \qquad\gamma=\frac{4(461/2565)}{43/342}=\frac{3688}{645}>4.
+\end{equation}
+Indeed, oscillator and spatial rotations yield independent phases of
+$z_\pm$, and reflection exchanges them; these invariances characterize
+the quartic by its real and circular values. The unnormalized real
+and circular quartics have magnitude $1567/5130$ and $86/171$
+respectively, with squared $L^2$ norms $1$ and $2$.
+In dimensions $1,3,4$ we divide each unnormalized quartic by $m^2$,
+where $m=\norm{GP}_2^2$ takes the values $3/4,15/8,3$,
+respectively. Applying this normalization to the coefficients in
+\cite{WronaThreshold,Fei} for $d=1$ and in \cite{Fei} for $d=3,4$
+gives the positive constants $k_d$ in Theorem~\ref{thm:branch}.
+In Cartesian coordinates in dimension two this reads
+\[
+ Q_\rho(v)=A(|v_1|^2+|v_2|^2)^2+B|v_1^2+v_2^2|^2,
+ \qquad A=\frac{43}{342},\quad B=\frac{461}{2565}.
+\]
+In fact $|v_1^2+v_2^2|^2=4|z_+z_-|^2$. Positivity of $B$ selects
+the circular axes. The stronger inequality $4B/A>4$ is used for
+the sharp stability constant in Section~\ref{sec:tube}.
+The analytic dependence of
+the finite quartic coefficients gives $Q_r=Q_\rho+O(\delta)|v|^4$.
 
-Evaluating \eqref{eq:hessian-eig} for $k = 2$ (level $4$) gives the threshold eigenvalue:
-\begin{align*}
-  a_{2,0}(3,r) &= -\frac{r^2 + 12r - 76}{6 r^2}, & \rho_3 &= 4\sqrt{7} - 6, &
-  q_3(\rho_3) &= \frac{16 + 2\sqrt{7}}{9}, \\
-  a_{2,0}(4,r) &= -\frac{r^2 + 8r - 44}{4 r^2}, & \rho_4 &= 2\sqrt{15} - 4, &
-  q_4(\rho_4) &= \frac{3}{2} + \frac{\sqrt{15}}{6}.
-\end{align*}
-Differentiating at $r = \rho_d$ yields the exact linear crossing slopes $\alpha_d = -a_{2,0}'(\rho_d) > 0$:
-\begin{equation}\label{eq:alpha34}
-  \alpha_3 = \frac{28}{361} + \frac{37\sqrt{7}}{1083} \approx 0.167953,
-  \qquad
-  \alpha_4 = \frac{15}{121} + \frac{19\sqrt{15}}{484} \approx 0.276006.
+\subsection{The resonant correction}
+We give the normalization details for the profiles in
+Proposition~\ref{prop:profiles}. Set $n=3$ in dimensions one and two
+and $n=4$ otherwise. Along $GP$ the degree-two force has time
+frequencies $0,\pm2n$. Level zero is excluded by the normal slice,
+so the second graph term has level $2n$. Spatial symmetry further
+restricts it to the line $GD$ in the proposition. In dimension two
+the angular weight doubles, and in dimensions three and four the
+force is radial. Conjugation, combined if necessary with reflection,
+makes the optimizing coefficient real.
+
+Put $m=\norm{GP}_2^2$. For the trial function $G(1+tP+t^2uD)$
+consider the unnormalized gain at threshold, given by
+\eqref{eq:gain6} below with $Q=uD$ and $c=0$.
+If its fourth coefficient is $C+Lu+Hu^2$, the gap gives $H<0$.
+The maximizing $u_*=-L/(2H)$ determines both the unit quartic and
+the branch profile by
+\[
+ k_d=-\frac{C-L^2/(4H)}{m^2},\qquad
+ A_2(e)=\frac{u_*GD}{m},\qquad b_d=\frac{u_*\norm{GD}_2}{m}.
+\]
+Using the moments in Section~\ref{sec:sextic} gives, in order,
+\[
+ (u_*)_{d=1}^4=(111/77,11/19,\tau_3,\tau_4),\qquad
+ (\norm{GD}_2^2)_{d=1}^4=(5/16,12,315/128,5).
+\]
+For instance with our sign of $D$ the first two triples $(C,L,H)$
+are $(-567/500,333/500,-231/1000)$ and $(-10/3,88/9,-76/9)$.
+For the standing mode $P=x_1(2-X)$ in dimension two there are two
+orthogonal forced directions $L_3^0(X)$ and
+$(x_1^2-x_2^2)L_2^2(X)$. The constant is $-3/4$, and the pairs
+$(L,H)$ are $(-7/27,-5/27)$ and $(22/9,-38/9)$. Completing both
+squares gives $A+B=1567/5130$ for the normalized loss.
+The chiral coefficient $b_2$ agrees with
+\cite[Proposition~12.2]{WronaThreshold}.
+The finite approximation in Lemma~\ref{lem:jets} yields
+$P_r(Re)=R^2 A_2(e)+O_{L^2}(R^3+\delta R^2)$, with $A_2$ taken at
+threshold. This proves the profile formula once the radius is known.
+
+\subsection{The pitchfork and the two polarizations}
+Let $k_r$ denote the pure-axis quartic coefficient, $k_r=k_d+O(\delta)$.
+By Lemma \ref{lem:jets}, the derivative of $H_r$ on a pure axis,
+divided by $2t$, equals
+\[
+ a(r)+2k_r t^2+O(t^4),
+\]
+and its derivative is $4k_r t+O(t^3)$. The divided derivative is strictly increasing
+for $t>0$ small, negative at zero, and positive at a fixed small
+positive radius for all sufficiently small $\delta$. Hence a unique
+root $R_r>0$ exists and satisfies \eqref{eq:branchasym} for the
+radius. This root depends continuously on $r$. Indeed, first
+differences in the proof of Lemma~\ref{lem:holder} give uniform
+continuity in $r$ of the gradient on a smaller ball. Strong convexity
+in $w$ then gives continuity of $P_r(v)$ in $r$, and hence of the
+reduced radial derivative. Bracketing the unique positive root by
+two radii where that derivative has opposite signs proves the claim.
+The radius tends to zero at threshold.
+By equivariance every $b\in RA_0$ is a critical point:
+in dimension two independent phase invariance forces the transverse
+gradient to vanish on the pure axis. Their common value
+$H_*=H_r(b)$ is $-k_rR^4+O(R^6)$.
+
+At any nonzero critical point $v$ in the normal ball,
+the radial derivative gives
+\[
+ 0=2a(r)+4Q_r(v/t)t^2+O(t^4).
+\]
+Since $Q_r$ is uniformly positive on the unit sphere, $t/R$
+is bounded above and away from zero at all these critical points.
+The rescaled functions
+\begin{equation}\label{eq:rescale}
+ \frac{H_r(Rx)-H_*}{k_d R^4}
+ \longrightarrow V(x)=(|x|^2-1)^2+\gamma|x_+x_-|^2
+\end{equation}
+converge in $C^2$ on compact sets. For $d=1,3,4$ the mixed term
+is absent and the radial derivative already determines all local
+minima. In $d=2$, the nonzero critical points of
+$V$ are precisely the two unit circles and the balanced orbit
+$|x_+|=|x_-|=\sqrt{2/(4+\gamma)}$.
+This follows by differentiating in squared moduli at points with
+both coordinates nonzero, and radially on the axes.
+The balanced orbit has a negative Hessian imbalance direction:
+at fixed squared radius the anisotropy term is
+$\gamma[(|x|^2/2)^2-u^2]$ when the two squared moduli are displaced
+by $\pm u$. This Hessian direction remains negative in a whole
+neighborhood of the balanced orbit by $C^2$ convergence.
+The balanced line has one small positive radial critical point by
+the same monotonicity argument applied to its quartic coefficient,
+and reflection and phase invariance make that point critical in
+the full reduced space. It is thus a saddle at each fixed small $r-\rho$.
+
+Near a pure circle fix the phase of its nonzero component to be
+positive. In the resulting real coordinate slice the limiting
+Hessian has quadratic coefficients $4$ radially and $\gamma$
+transversely (the two real coordinates of the other complex line).
+These are strictly positive. Uniform $C^2$ convergence gives strong
+convexity on a fixed small convex coordinate ball. The already
+constructed pure critical point is the unique one there.
+Compactness of the bounded rescaled critical annulus then rules out
+any other local minimum. The origin is not a minimum since $a(r)<0$.
+The complement gap \eqref{eq:gap} shows that these are precisely
+the local minima on the full normal slice.
+
+On the balanced line the radial coefficient is $A+B$ at threshold.
+The same radial equation gives
+\[
+ R_{\rm sw}^2=\frac{\delta}{12(A+B)}+O(\delta^2),\qquad
+ -H_r(v_{\rm sw})=\frac{\delta^2}{144(A+B)}+O(\delta^3).
+\]
+Since $B>0$, the chiral gain is strictly larger than the standing-wave
+gain. At the standing wave the second variation of the loss is positive
+in the radial direction and negative in the imbalance direction.
+At a pure solution the transverse quadratic coefficient in the
+inactive circular variable is
+\[
+ 4B R^2+O(R^4)=\frac{B}{3A}\delta+O(\delta^2)
+              =\frac{922}{1935}\delta+O(\delta^2).
+\]
+
+\subsection{Passage to the full space}
+We recall the Gaussian projection geometry used to lift this
+classification. A normalized Gaussian approaching $G$ in $L^2$
+has parameters approaching those of $G$, as follows directly from
+the Gaussian overlap formula. The absolute overlap first controls
+real width and center, and then chirp and modulation, with phase
+fixed locally. The Gaussian orbit is a smooth finite-dimensional
+embedded manifold near $G$ with the stated tangent. For points in
+a small relative tube the nearest Gaussian exists, and near $G$
+its nearest-point equations have a unique solution by the implicit
+function theorem; any competitor sufficiently close is in this
+same chart. This is the Gaussian projection argument of
+\cite[Lemma 4.2]{GNO}. Translate, modulate, dilate and use a small
+free evolution and scalar to send the nearest Gaussian to $G$.
+The resulting point is $G+h$, $h\in N$, with small norm.
+For sufficiently small $h\in N$ the nearest Gaussian to $G+h$ is $G$.
+Continuity of this normalization follows from smooth dependence of the Gaussian
+parameters and strong continuity of the unitary action on $L^2$.
+The full-space classification and strict local maximality modulo
+the symmetry cone now follow from the slice classification and
+\eqref{eq:gap}.
+
+For the standing wave we also need full stationarity. A critical point
+$f=G+v+P_r(v)$ of the slice has real gradient $a=\nabla F(f)$ in
+$T=T_G\G$. For any one-parameter
+unitary Gaussian symmetry $U_s$ with $U_0=I$ (translation, boost,
+phase, dilation or free evolution), write $h_s=U_sf-f$.
+Then $\nabla F(U_sf)=U_sa$. Since $T$ consists of Schwartz vectors,
+$\norm{U_sa-a}_2=O(|s|)$. Also
+$\norm{\Pi_{T\oplus K}h_s}_2=O(|s|)$ by moving $U_s^*$ onto a
+fixed finite Schwartz basis. The Hessian is uniformly positive
+on $W$ near $G$. By strong continuity, the segment $f+\theta h_s$,
+$0\le\theta\le1$, stays in this neighborhood for small $s$.
+Integrating the Hessian along the segment and testing on $\Pi_W h_s$ gives
+\[
+ c\norm{\Pi_W h_s}_2\le
+ \norm{U_sa-a}_2+C\norm{\Pi_{T\oplus K}h_s}_2.
+\]
+
+Thus $\norm{h_s}_2=O(|s|)$. Invariance and Taylor's formula imply
+$\ip{a}{h_s}_{\R}=O(s^2)$. The projections onto $T$ of these orbit
+curves have derivatives at zero by the same Schwartz test argument.
+Together with the real scaling curve, for which the derivative
+vanishes against $a$ by homogeneity, they span $T$ at $G$ and hence
+also span it after projection for $f$ close to $G$. Consequently
+$a=0$. The two slice variations lift to opposite signs in the full
+space. This proves Theorem~\ref{thm:branch} and
+Proposition~\ref{prop:profiles}.
+
+\section{Sharp stability in a fixed tube}\label{sec:tube}
+
+For nonzero data, distance to a complex-line cone, normalized by the $L^2$ norm,
+equals the infimum over unit representatives of
+$\sqrt{1-|\ip{u}{v}|^2}$, the operator distance of their rank-one
+projections. In this projective metric the triangle inequality holds.
+Put $b\in RA_0$, $u_b=b+P_r(b)$ and $U=\norm{u_b}_2$; $U$ is common
+to the branch by symmetry. On the small normal slice
+\[
+ g(G+h)^2=\frac{\norm h_2^2}{1+\norm h_2^2}.
+\]
+By transitivity on Gaussian lines and symmetry invariance, the
+distance from $G$ to the branch cone equals the distance of any
+branch point to the Gaussian cone. Thus, writing $m=s(G)$,
+\[
+ m^2=\frac{U^2}{1+U^2}=R^2+O(R^4),\qquad
+ B_r=-H_*/m^2=k_rR^2+O(R^4).
+\]
+Here $E_r(G+h)=F_r(v,w)-H_*$.
+
+\subsection{The limiting polynomial comparison}
+For $D(x)=\dist(x,A_0)$ and $p=|x|>0$, let
+$u=\max(|x_+|,|x_-|)/p$ in $d=2$, and $u=1$ otherwise.
+Then $D(x)^2=p^2+1-2pu$ and
+\begin{equation}\label{eq:polynomial}
+ V-D^2=p[(1+\gamma u^2(1-u^2))p^3-3p+2u].
+\end{equation}
+For fixed $u$, the expression in brackets has minimum
+$2u-2/\sqrt{1+\gamma u^2(1-u^2)}$ over $p\ge0$.
+This is positive for $u<1$, because $u\ge1/\sqrt2$ and
+$\gamma u^4>1$. If $u=1$, the bracket is $(p-1)^2(p+2)$.
+Thus $V>D^2$ except at zero and $A_0$.
+In particular the anisotropy threshold $\gamma>4$ is essential
+to this comparison for two circular axes.
+
+Let $t=|v|$ and $l=\dist(v,RA_0)$. For each fixed sufficiently small
+$\epsilon>0$, there is $c_\epsilon>0$ such that, shrinking the tube
+and parameter interval, on $\epsilon R\le t\le\eta_0$,
+\begin{equation}\label{eq:away}
+ H_r(v)-H_*\ge [B_r+c_\epsilon(R^2+t^2)]l^2.
+\end{equation}
+For bounded $t/R$ away from zero use strictness of
+\eqref{eq:polynomial} and compactness off a neighborhood of $A_0$.
+Near $A_0$ use $C^2$ convergence in \eqref{eq:rescale}: the rescaled
+deficit and its gradient vanish on $A_0$, and the
+quadratic coefficients in unit normal directions are $4$ and
+$\gamma$ (the latter only for $d=2$). Taylor's formula along nearest normal
+segments gives a uniform strict margin over coefficient one.
+For $t/R$ large, uniform positivity of the quartic and the
+quadratic $O(R^2t^2)$ term imply $H_r(v)-H_*\ge c t^4$ after
+reducing the fixed ball; since $l\le t+R$ and $B_r=O(R^2)$,
+this gives \eqref{eq:away} with a sufficiently large cutoff ratio
+and small margin constant.
+
+\subsection{Lifting away from the Gaussian}
+Let $h=v+w$, $y=\norm{w-P_r(v)}_2$. Testing distance with a
+nearest branch null vector and its graph gives
+\begin{equation}\label{eq:distanceupper}
+ s^2\le [1+C(t+R)^2]l^2+2y^2,\qquad
+ g^2\le C(t^2+y^2),
+\end{equation}
+using $DP_r=O(t)$ and $K\perp W$. From \eqref{eq:gap}
+and \eqref{eq:away}, subtraction of $B_rs^2$ leaves
+$c'[(R^2+t^2)l^2+y^2]$: indeed $B_rC(t+R)^2l^2$ is absorbed by
+the margin, and $2B_r y^2$ by the gap. By \eqref{eq:distanceupper}
+and smallness of the fixed tube this controls $c\,g^2s^2$.
+Thus \eqref{eq:tube} holds for $t\ge\epsilon R$.
+
+\subsection{Sharpness at the Gaussian}
+For $t\le\epsilon R$, \eqref{eq:gap} and \eqref{eq:jet} give
+\[
+ E_r\ge B_rm^2-C R^2t^2+c_1\norm w_2^2.
+\]
+Here $\norm{P_r(v)}=O(t^2)$, so the loss $O(t^4)$ in converting
+the complement gap is absorbed by $CR^2t^2$.
+Test the distance using $(G+u_b)/(1+U^2)$; orthogonality to $G$
+gives
+\[
+ s^2\le\frac{m^2+\norm h_2^2-
+              2\operatorname{Re}\ip h{u_b}/(1+U^2)}
+                   {1+\norm h_2^2}.
+\]
+Averaging $u_b$ under oscillator rotations gives zero, since it is
+orthogonal to level zero. Thus some branch orientation gives
+$s^2\le m^2+\norm h_2^2$. Also a phase and pure axis can be chosen
+with $\operatorname{Re}\ip h{u_b}\ge Rt/\sqrt2-C R^2\norm w_2$.
+If $t\ge C'R\norm w_2$ for a sufficiently large fixed $C'$, use
+this latter orientation and subtract to obtain
+\[
+ E_r-B_rs^2\ge c_2 R^3t-C_2 R^2t^2+c_3\norm w_2^2.
+\]
+Choose $\epsilon$ small to absorb the negative term.
+If $t<C'R\norm w_2$, use the averaged inequality instead;
+$R^2t^2\le (C')^2R^4\norm w_2^2$ is absorbed, and
+$E_r-B_rs^2\ge c_4\norm w_2^2$. Both estimates dominate
+a fixed multiple of $g^2s^2$, which is bounded above by
+$C(R^2t^2+\norm w_2^2)$ here. This proves \eqref{eq:tube}
+with exact value at the Gaussian. Its positive margin excludes
+equality off $\G$ and $\M_r$. If $s(f)=0$, continuity of $J_r$
+on normalized data gives $E_r=0$; the reduced and complement
+comparisons force $f\in\M_r$. Also $s\le g+m$ in the projective
+metric, and $m^2\asymp\delta$, giving the asserted uniform lower
+bound in $\delta s^2+s^4$.
+
+\subsection{The infinitesimal coefficient}
+For fixed small $\delta$, $s\to0$ implies $g\le m+s$ and $E_r\to0$
+by continuity of the normalized Strichartz functional, uniformly
+along its orbit. The estimate near $G$ excludes $t\le\epsilon R$;
+\eqref{eq:away} and the gap force $l,y\to0$.
+At a pure branch the reduced radial quadratic coefficient is
+$4k_r R^2+O(R^4)$ by the radial equation and \eqref{eq:jet}.
+The transverse coefficient in dimension two is
+$\gamma k_d R^2+O(R^4)$, strictly larger to leading order.
+Consequently nearest normal segments and the complement gap give
+\[
+ E_r\ge (4k_rR^2-O(R^4)-o_{l\to0}(1))l^2+c_0y^2.
+\]
+Divide by the upper metric bound \eqref{eq:distanceupper},
+with $t\to R$, and let $s\to0$ first at fixed $r$.
+Since the complement gap is independent of $R$, this bounds
+$L_r$ below by $4k_rR^2-O(R^4)$.
+For the reverse bound use $v=t b/R$, $w=P_r(v)$, $t\to R$.
+The projective triangle inequality gives
+$s\ge |g(G+v+P_r(v))-m|$. The radial derivative of this Gaussian
+distance at $R$ has magnitude $1+O(R^2)$ by the exact normal formula,
+$P_r=O(t^2)$ and $DP_r=O(t)$. On this radial line the quadratic
+deficit coefficient is $4k_rR^2+O(R^4)$. Thus
+$L_r=4k_rR^2+O(R^4)$. Together with $B_r=k_rR^2+O(R^4)$
+and the branch asymptotics this proves \eqref{eq:four}.
+
+\section{The normal Hessian and the first correction}\label{sec:normalHess}
+
+The first correction to \eqref{eq:four} depends on the metric
+induced by the symmetry orbit. To compute it we recover the orbit
+tangents from the critical point equation.
+
+\subsection{A local critical manifold}
+
+Put $T=T_G\G$ as a real tangent space and $V=\operatorname{span}_{\R}\{ie\}$.
+At a fixed branch point $f_b=G+Re+P_r(Re)$ put
+$X=T\oplus V$ and $Y=X^\perp$. The block of $F''(f_b)$ on $Y$ is
+coercive with lower bound $cR^2$: the $W$ block has the uniform
+gap, and the reduced Hessian on $K\cap V^\perp$ has lower bound
+$cR^2$ by the pure-branch normal form. Completing the Schur square,
+using $DP_r=O(R)$, gives the bound on $Y$. The self-adjoint
+restricted block is onto, by closed range and zero orthogonal
+complement, and therefore invertible. The implicit function theorem
+for the projected gradient $\Pi_Y F'=0$ provides a $C^1$ graph over
+$X$ near $f_b$, which contains every nearby critical point.
+
+Choose real local parameters $\lambda$ for complex scalar,
+translations, boosts, dilation and free time evolution, in total
+$2d+4$ parameters, and a further oscillator rotation parameter
+$\theta$. Let $\Omega(\lambda,\theta)$ be an ordered product of
+these transformations with $\Omega(0,0)=I$. Consider the
+finite-dimensional map
+\[
+ (\lambda,\theta)\longmapsto
+       \Pi_X(\Omega(\lambda,\theta)f_b-f_b).
+\]
+For any fixed Schwartz test in $X$, its scalar coordinate is smooth
+by moving the adjoint transformations to the test vector.
+At zero, the $\lambda$ derivative projected
+onto $T$ is an invertible perturbation of its value at $G$, since
+$\norm{f_b-G}=O(R)$ and the derivative functionals are bounded on
+$L^2$. Its oscillator column projected onto $T$ is exactly zero:
+the rotation fixes $G$ and preserves $T$ and $N$. The projection
+of that column onto the unit vector $ie$ is $nR\ne0$, where $n$
+is the common null oscillator level. Thus the full Jacobian is
+invertible. In $d=2$ the unused circular phase fixes the
+pure branch by equivariance.
+
+By the finite-dimensional inverse function theorem, the orbit images
+fill an open set in the $X$ coordinates. Strong continuity puts
+these nearby images in the implicit graph, every image being critical
+by symmetry and local maximality. Uniqueness of the graph shows
+that all its nearby points are precisely those orbit images.
+Thus $\M_r$ is a $C^1$ embedded manifold near $f_b$.
+Differentiating $F'=0$ along the graph gives the orbit tangent in
+the Hessian kernel. If a kernel vector projects to zero in $X$,
+coercivity on $Y$ makes it zero; subtracting the tangent vector
+with the same $X$ projection proves that the entire kernel is the
+tangent. The Hessian is coercive on the normal space, since
+subtracting a tangent from any normal vector to land in $Y$
+preserves the value of the quadratic form and cannot decrease the norm.
+
+For the Rayleigh characterization we normalize to unit $L^2$ norm.
+Given $s(f)\to0$, use unitary or antiunitary orbit symmetries and
+phase alignment to send an approximate nearest branch representative
+to the fixed unit point $\widehat f_b=f_b/\norm{f_b}$. The data
+then tend to this point. A genuinely closest unnormalized branch
+representative exists in the local graph: minimize over a closed
+small finite-dimensional coordinate ball, and the minimizer lies
+in its interior as the data approach $\widehat f_b$. Any competitor
+outside the corresponding neighborhood stays a positive distance
+away. The minimizing residual is orthogonal to the real tangent
+by first-order minimization. Taylor expansion with vanishing
+gradient, continuity of the full Hessian, and continuity of tangent
+projections in this $C^1$ graph give the lower bound by one half
+the infimum of the normal Hessian quadratic form at
+$\widehat f_b$. Conversely, for any unit normal $h$,
+\[
+ \dist_2(\widehat f_b+t h,\M_r)=|t|+o(|t|).
+\]
+Indeed a potential closer point must be within $O(t)$ of
+$\widehat f_b$, and the first-order displacement of the $C^1$
+graph is tangent. Taylor's formula on this normal line and an infimum over
+$h$ give equality. Scaling the homogeneous functional back to
+$f_b$ gives \eqref{eq:exactL}.
+
+\subsection{First-order expansion of the orbit tangents}\label{sec:tangent}
+
+Let $\mathcal L_j$ denote the infinitesimal generators of the real Gaussian
+parameters in the previous argument; their values on the Gaussian
+span $T$. All except the real scalar generator are skew-adjoint
+for the real Hilbert structure. These generators, as well as the
+oscillator generator $i\mathcal N$, carry finite Hermite sums into
+finite Hermite sums. The orbit tangents admit
+the expansions
+\begin{equation}\label{eq:tangentexp}
+ Z_j=\mathcal L_jG+R \mathcal L_je+O_{L^2}(R^2),\qquad
+ \zeta=ie+2iR A_2(e)+O_{L^2}(R^2),
+\end{equation}
+where $\zeta$ is the oscillator tangent divided by $nR$.
+Since the generators are unbounded on $L^2$, we first apply them to
+the finite Hermite approximation
+$f_A=G+Re+A_{\le M}(Re)$ from the construction in Lemma \ref{lem:jets}.
+Then $\norm{f_b-f_A}=O(R^{M+1})$ and
+$\norm{F'(f_A)}=O(R^{M+1})$ by stationarity at $f_b$ and boundedness
+of the Hessian. For any fixed order $m$ the finite-graph
+Hessian expansion, contracted with the finite Hermite vector
+$\mathcal L_jf_A$, has Riesz-vector coefficients in finitely many oscillator
+levels, with full $L^2$ remainder $O(R^m)$. Indeed one test is now
+a finite Hermite sum, and time Fourier selection in the coefficient
+densities restricts the remaining arbitrary test to finitely
+many levels. This is the same operator-norm expansion used in
+Lemma \ref{lem:jets}.
+
+For a finite Hermite test $u$, differentiate the exact symmetry
+identity
+\[
+ \ip{F'(U_t f_A)}{U_t u}_{\R}=\ip{F'(f_A)}u_{\R}
+\]
+for the symmetry flow with generator $\mathcal L_j$. Both $f_A$ and the
+test are Schwartz functions. It gives
+$F''(f_A)[\mathcal L_jf_A,u]=-\ip{F'(f_A)}{\mathcal L_j u}_{\R}$.
+On the fixed finite Hermite range of these
+coefficients, the generator on tests is bounded, so the projected
+Hessian residual is $O(R^{M+1})$. The full residual is therefore
+$O(R^m)$ with $M$ large. The same argument applies to $i\mathcal N$,
+allowing one extra order when dividing by $nR$.
+Lemma \ref{lem:holder} permits replacement of the Hessian at
+$f_A$ by the Hessian at $f_b$, with an error
+$O(R^{(M+1)\beta})$.
+
+The tangent $Z_j$ furnished by the
+$C^1$ graph has $X$ projection given by differentiating against
+the finite Schwartz tests. Thus this projection differs from
+that of $\mathcal L_j f_A$ by $O(R^{M+1})$. Since $F^{\prime\prime}(f_b)Z_j=0$,
+we can estimate the remaining component by inverting the Hessian
+block on $Y$, whose inverse has norm $O(R^{-2})$. Thus for any
+prescribed $p>0$ we obtain $\norm{Z_j-\mathcal L_j f_A}=O(R^p)$
+by taking $m,M$ sufficiently large.
+This proves \eqref{eq:tangentexp}, including the
+normalized phase since the second graph coefficient is confined
+to oscillator level $2n$. The same residual derivative and
+implicit equation used in Lemma \ref{lem:jets} give
+\begin{equation}\label{eq:Prad}
+            DP_r(Re)e=2R A_2(e)+O(R^2).
+\end{equation}
+Here and below the coefficient $A_2(e)$ is at $\rho$; its
+parameter variation is $O(\delta)=O(R^2)$.
+
+\subsection{The normal Rayleigh quotient}
+
+Write $Q_{\rm full}(h)=\tfrac12 F''(f_b)[h,h]$. Modulo the orbit
+tangent, every vector has a unique representative $k+w$ with
+$k\in K\cap V^\perp$, $w\in W$, since the tangent's projection
+onto $X$ is invertible. The unique orthogonal representative
+has norm $\norm{\Pi_{\rm orb^\perp}(k+w)}$ and the same energy.
+Put $z=w-DP_r(b)k$. The exact Schur square gives
+\[
+ Q_{\rm full}(k+w)=\tfrac12 H_r''(b)[k,k]
+                       +\tfrac12 F_{ww}(f_b)[z,z].
+\]
+Define
+\[
+ \begin{split}
+ M_0(k)&=\norm{\Pi_{\rm orb^\perp}(k+DP_r(b)k)}_2^2,\\
+ \mu&=\inf_{k\in K\cap V^\perp,\ k\ne0}
+             \frac{\tfrac12 H_r''(b)[k,k]}{M_0(k)} .
+ \end{split}
+\]
+By \eqref{eq:tangentexp}, $M_0(k)$ is uniformly comparable to
+$\norm k^2$ and $\mu\asymp R^2$. Furthermore
+\begin{equation}\label{eq:metriccross}
+ \norm{\Pi_{\rm orb^\perp}(k+DP_r(b)k+z)}^2
+ \le M_0(k)+C R\norm k\norm z+\norm z^2.
+\end{equation}
+Indeed the tangent projection of $k+DP_r(b)k$ has norm
+$O(R)\norm k$, and $DP_r(b)=O(R)$, while $k\perp z$.
+The full quotient in \eqref{eq:exactL}, including its prefactor,
+therefore satisfies
+\begin{equation}\label{eq:eigenreduce}
+ \lambda:=\frac{L_r}{\norm{f_b}^2}=\mu+O(R^6).
+\end{equation}
+For the upper bound take $z=0$. For the lower bound subtract
+$(\mu-C'R^6)$ times the right side of \eqref{eq:metriccross}
+from $Q_{\rm full}(k+w)$ and complete the $z$ square using the fixed
+complement gap. The adverse cross term is at most
+$C R^3\norm k\norm z$, costing $O(R^6)\norm k^2$, absorbed
+by the stated reduction of $\mu$.
+
+For $d=1,3,4$ $K\cap V^\perp$ is the single real radial line.
+In $d=2$ the extra circular phase fixes the branch by
+equivariance and preserves its metric and Hessian. It splits
+both $M_0$ and the reduced Hessian into radial and transverse
+blocks. The transverse leading coefficient is $\gamma k_dR^2$,
+strictly above the radial leading coefficient $4k_dR^2$.
+Thus in all four dimensions the radial direction minimizes the
+reduced quotient defining $\mu$ for sufficiently small $\delta$.
+
+Write the pure-axis expansion
+\[
+ H_r(te)=a(r)t^2+k_rt^4+\ell_rt^6+O(t^7),
+\]
+with the two differentiated remainders of Lemma \ref{lem:jets}.
+Eliminate $a(r)$ using stationarity at $R$ to obtain
+\begin{equation}\label{eq:radial6}
+ \tfrac12 H_r''(Re)[e,e]=4k_rR^2+12\ell_rR^4+O(R^5).
+\end{equation}
+Set $q_2=\norm{A_2(e)}^2$, $h_0=e+DP_r(b)e$.
+By \eqref{eq:Prad},
+$\norm{h_0}^2=1+4q_2R^2+O(R^3)$. Its real inner product with
+the scalar mass tangent $f_b$ equals $R+O(R^2)$; all other
+Gaussian tangents have inner product $O(R^2)$ by
+\eqref{eq:tangentexp}, because $\mathcal L_jG\in T$ and
+$\ip e{\mathcal L_je}_{\R}=0$ for a unitary generator.
+The normalized oscillator tangent likewise has inner product
+$O(R^2)$ by $K\perp W$. At $R=0$ the mass vector $G$ is
+orthogonal to all skew generator values and $ie$, with limiting
+Gram matrix invertible. Consequently the squared tangent
+projection of $h_0$ is $R^2+O(R^3)$ and
+\begin{equation}\label{eq:M0}
+          M_0(e)=1+(4q_2-1)R^2+O(R^3).
+\end{equation}
+Also $\norm{f_b}^2=1+R^2+q_2R^4+O(R^5)$.
+Combining \eqref{eq:eigenreduce}--\eqref{eq:M0} gives
+\[
+ L_r=4k_rR^2+
+       [12\ell_r+4k_r(2-4q_2)]R^4+o(R^4).
+\]
+On the other hand $H_*=-k_rR^4-2\ell_rR^6+O(R^7)$ and
+$m^2=R^2+(q_2-1)R^4+O(R^5)$. Hence the sharp Gaussian
+coefficient has expansion
+\[
+ B_r=k_rR^2+[2\ell_r-k_r(q_2-1)]R^4+o(R^4).
+\]
+Division yields
+\[
+ \frac{L_r}{B_r}
+   =4+4\left(1-3q_2+\frac{\ell_d}{k_d}\right)R^2+o(R^2).
+\]
+Use the radius asymptotics in \eqref{eq:branchasym} to obtain the
+first-correction formula in \eqref{eq:firstcorrection}. The next
+section evaluates its sign and constants.
+
+\section{Exact sextic coefficient computation}\label{sec:sextic}
+
+To compute the sextic term, we use the unnormalized polynomials
+$P,Q,S$ below and vary $c$ in
+\[
+ G[1+tP+t^2Q+c t^3 S].
+\]
+The mode $P$ has oscillator level $n$ and the already optimized
+quadratic correction $Q$ has level $2n$. The remaining cubic
+complement residual has time frequencies $\pm n,\pm3n$;
+positive oscillator levels are selected in its Riesz vector.
+At level $n$ only the null mode occurs for $d=1,3,4$ in the relevant symmetry class (the radial
+sector in $d=3,4$); for the circular direction in $d=2$, the
+angular charge is forced by the time frequency and the mode at
+$n$ of the requisite weight is null. There is exactly one
+remaining level-$3n$ mode of the corresponding radial or angular
+type. This is $S$. Conjugation, combined with reflection in the
+circular convention, fixes the chosen pure direction and forces
+its optimizing coefficient to be real. Thus in each dimension the sextic optimization reduces to a single
+real parameter $c$.
+
+Write $X=|x|^2$, $\nu=d/2-1$, and $x_+=x_1+i x_2$ in
+dimension two. The representatives are
+\[
+\begin{array}{c|c|c|c}
+d&P&Q&S\\ \hline
+1&x(3/2-X)&-\frac{111}{77} L_3^{-1/2}(X)&xL_4^{1/2}(X)\\
+2&x_+(2-X)&\frac{11}{19}x_+^2 L_2^2(X)&x_+^3 L_3^3(X)\\
+3&L_2^{1/2}(X)&\tau_3 L_4^{1/2}(X)&L_6^{1/2}(X)\\
+4&L_2^1(X)&\tau_4 L_4^1(X)&L_6^1(X)
+\end{array}
+\]
+where
+\begin{equation}\label{eq:tau}
+ \tau_3=\frac{6899749-513065\sqrt7}{3972362},\qquad
+ \tau_4=\frac{9778152-424251\sqrt{15}}{5144749}.
+\end{equation}
+Here $Q=u_*D$ with the optimizer $u_*$ from Section~\ref{sec:branches}.
+Set $z=e^{inT}$,
+$\lambda=2/\rho$, $q=q_d(\rho)$ for the remainder of this
+section, and write $m=\mathsf M_1(|P|^2)$,
+$m_Q=\mathsf M_1(|Q|^2)$, $m_S=\mathsf M_1(|S|^2)$.
+The threshold unnormalized gain is
+\begin{align}\label{eq:gain6}
+ &\Av\left\{\left(\mathsf M_\lambda
+       |1+tzP+t^2z^2Q+c t^3z^3S|^\rho\right)^{q/\rho}\right\}
+    -\big(1+m t^2+m_Qt^4+c^2m_St^6\big)^{q/2}.
+\end{align}
+Mass cross terms vanish because the oscillator levels are
+distinct. The degree-six coefficient is a quadratic
+$a_6+ b_6c+h_6c^2$ with negative $h_6$; its optimum is
+$c_*=-b_6/(2h_6)$ and optimum value
+$c_6=a_6-b_6^2/(4h_6)$.
+With this cubic optimization the complement gradient residual is
+$O(t^4)$. By strong convexity, the exact graph differs by $O(t^4)$,
+and its value differs by $O(t^8)$, by Taylor's formula with the vanishing
+gradient at the graph and bounded Hessian. Thus higher graph
+corrections cannot change this sextic. If $c_4$ denotes the
+optimized quartic gain in this coordinate, the amplitude along
+the unit null mode is $t\sqrt m$. The normalized loss is the negative
+of \eqref{eq:gain6} divided by the $q$th power of the $L^2$ norm.
+Consequently
+\begin{equation}\label{eq:ellnormal}
+ k_d=-c_4/m^2,\qquad q_2=m_Q/m^2,\qquad
+ \ell_d=-c_6/m^3-\tfrac q2 k_d.
 \end{equation}
 
-By the selection rule and $O(d)$-invariance, the quadratic coupling $\mathcal{B}_{d,\rho_d}(e_{2,0})$
-of two level-$4$ radial modes couples exclusively to the radial level-$8$ mode $e_{4,0}$
-(frequency $4 + 4 - 8 = 0$). Expanding $\mathcal{D}_{d,\rho_d}(\psi_0 + \varepsilon e_{2,0} + b\varepsilon^2 e_{4,0})$
-to fourth order in $\varepsilon$ via exact symbolic Gaussian moments of $L_2^{(\nu)}(t)$
-and $L_4^{(\nu)}(t)$ (verified in exact arithmetic in $\mathbb{Q}(\sqrt{7})$ and
-$\mathbb{Q}(\sqrt{15})$) yields the quadratic polynomial
-$a_{4,0}(d,\rho_d) b^2 + B_d b + C_d$, whose minimum at $b = b_d^*$ gives the exact
-reduced quartic coefficient $\beta_d = C_d - B_d^2 / (4 a_{4,0}(d,\rho_d)) > 0$:
-
-\begin{itemize}
-  \item For $d = 3$:
-  \begin{align*}
-    a_{4,0}(3,\rho_3) &= \frac{167319536}{141137643} - \frac{18693672\sqrt{7}}{47045881} \approx 0.134217, \\
-    b_3^* &= \frac{6899749\sqrt{70} - 3591455\sqrt{10}}{39723620} \approx 1.167322, \\
-    \beta_3 &= \frac{2062393125598}{11647849234545} - \frac{44018552212\sqrt{7}}{1294205470505} \approx 0.087075, \\
-    \frac{\alpha_3}{2\beta_3} &= \frac{2865459845115}{6094139609378} + \frac{2276729316885\sqrt{7}}{12188279218756} \approx 0.964417, \\
-    \frac{\alpha_3^2}{4\beta_3} &= \frac{988984438645}{24376558437512} + \frac{186190808475\sqrt{7}}{12188279218756} \approx 0.080988.
-  \end{align*}
-  \item For $d = 4$:
-  \begin{align*}
-    a_{4,0}(4,\rho_4) &= \frac{4497551}{1771561} - \frac{2187809\sqrt{15}}{3543122} \approx 0.147258, \\
-    b_4^* &= \frac{3259384\sqrt{5} - 707085\sqrt{3}}{5144749} \approx 1.178580, \\
-    \beta_4 &= \frac{162208711381}{602594160872} - \frac{5187796453\sqrt{15}}{75324270109} \approx 0.002441, \\
-    \frac{\alpha_4}{2\beta_4} &= \frac{178187591700}{6305581069} + \frac{46050477799\sqrt{15}}{6305581069} \approx 56.543611, \\
-    \frac{\alpha_4^2}{4\beta_4} &= \frac{196823484915}{50444648552} + \frac{6351852180\sqrt{15}}{6305581069} \approx 7.803175.
-  \end{align*}
-\end{itemize}
-
-\begin{proof}[Proof of Theorem~\ref{thm:pitchfork} for $d = 3, 4$]
-By Proposition~\ref{prop:reduction} and oscillator-rotation invariance ($a \mapsto e^{4i\theta}a$),
-the reduced functional on $\mathcal{K}_d \cong \C$ depends only on $|a|^2$ and satisfies
+To evaluate \eqref{eq:gain6} we expand
+$(1+tzP+t^2z^2Q+ct^3z^3S)^{\rho/2}$ through order six and
+multiply the expansion by its conjugate. The Gaussian tail estimate
+in Lemma~\ref{lem:jets} justifies this step for noninteger exponents.
+The spatial expectation follows from
 \[
-  \Psi_{d,\rho_d+\delta}(a)
-  = -\alpha_d \delta |a|^2 + \beta_d |a|^4 + o\bigl(\delta |a|^2 + |a|^4\bigr)
+ \mathsf M_\lambda(x^{2j})=(\lambda/2)^j(2j-1)!!\quad(d=1),
+ \qquad
+ \mathsf M_\lambda(X^j)=\lambda^j(d/2)_j\quad(d\ge2).
 \]
-uniformly as $|a| \to 0$, $\delta \downarrow 0$. Rescaling $a = \sqrt{\delta}\,\tilde{a}$,
-$\delta^{-2}\Psi_{d,\rho_d+\delta}(\sqrt{\delta}\,\tilde{a})$ converges uniformly on
-compact subsets of $\C$ to $-\alpha_d |\tilde{a}|^2 + \beta_d |\tilde{a}|^4$, which
-attains its strict global minimum on the circle $|\tilde{a}|^2 = \frac{\alpha_d}{2\beta_d}$
-with value $-\frac{\alpha_d^2}{4\beta_d} < 0$.
-Therefore, for all sufficiently small $\delta > 0$, $\Psi_{d,\rho_d+\delta}$ attains a
-local minimum at an interior radius $a_r > 0$ with $a_r^2 = \frac{\alpha_d}{2\beta_d}\delta + o(\delta)$
-and $\Psi_{d,\rho_d+\delta}(a_r) = -\frac{\alpha_d^2}{4\beta_d}\delta^2 + o(\delta^2)$.
-The profile $f_r = \psi_0 + a_r e_{2,0} + W_r(a_r e_{2,0})$ is radial, non-Gaussian, and
-lifts via the normal slice to a local maximizer of $S_{d,q_d(r),r}(f)/\norm{f}_2$ in
-$L^2(\R^d)$.
+Odd Cartesian moments vanish in $d=1$. In $d=2$, angular averaging
+pairs equal angular charges, eliminating all nonzero time harmonics
+before the outer binomial expansion. In the other dimensions we retain
+all harmonics through that expansion. The coefficient of $t^6z^0$
+then gives the sextic gain. The arithmetic takes place in $\mathbb Q$
+for $d=1,2$, in $\mathbb Q(\sqrt7)$ for $d=3$ and in
+$\mathbb Q(\sqrt{15})$ for $d=4$.
+The accompanying script \texttt{strichartz-all-four-sextic-exact-replay.js}
+performs these convolutions in exact arithmetic. It recovers the
+quartic coefficients of \cite{WronaThreshold,Fei} for $d=1,2$
+and of \cite{Fei} for $d=3,4$, verifies $h_6<0$ and $\kappa_d<0$, and
+records $a_6,b_6,h_6,c_*,c_6$.
+
+For example, in dimension one
+\[
+ a_6=-\frac{1914314877}{1185800000},\quad
+ b_6=-\frac{34506}{34375},\quad h_6=-\frac{10773}{12500},
+ \quad c_*=-\frac{852}{1463},\quad
+ c_6=-\frac{1191463263}{901208000}.
+\]
+In dimension two the computed optimum is
+$c_*=849/3553,\ c_6=-46706966/16404201$.
+Equation \eqref{eq:ellnormal} gives
+\[
+ (q_2,\ell_1)=\left(\frac{6845}{5929},\frac{3200844}{14081375}\right)
+   \ (d=1),\qquad
+ (q_2,\ell_2)=\left(\frac{363}{361},\frac{2744596}{16404201}\right)
+   \ (d=2).
+\]
+Substitution into \eqref{eq:firstcorrection} yields the exact
+first two entries in Theorem \ref{thm:firstcorrection}.
+For dimensions three and four the exact correction coefficients
+can be written $\kappa_3=-(U_3+V_3\sqrt7)/D_3$ and
+$\kappa_4=-(U_4+V_4\sqrt{15})/D_4$, where the positive integers are
+\[
+\begin{array}{rl}
+ U_3&=124833467306176287909468880362385943949253715033\\
+ V_3&=43389640301686342091148105359353201870165375886\\
+ D_3&=34171406863023169679961194606745742257505319076\\[2pt]
+ U_4&=119762195466876697931945404332366857800160\\
+ V_4&=30895073343864071645596454082423195283728\\
+ D_4&=238043047085275583237574981902290279681 .
+\end{array}
+\]
+Hence $\kappa_d<0$ in all four dimensions, completing the proof of
+Theorem~\ref{thm:firstcorrection}. The small value of $k_4$ contributes
+to the large magnitude of $\kappa_4$.
+
+\section{The limiting crossover profile}\label{sec:profile}
+
+\begin{lemma}[Branch-orbit distance at the bifurcation scale]\label{lem:metric}
+Suppose $r\downarrow\rho$, $f=G+v+w$ is in the normal slice,
+$v/R\to x$ and $\norm w_2=O(R^2)$. Then
+\[
+             s(f)/R\longrightarrow\dist(x,A_0).
+\]
+\end{lemma}
+\begin{proof}
+Set $\widehat f=f/\norm f_2=G+v+O_{L^2}(R^2)$. Testing the branch
+points $G+b+P_r(b)$ gives the upper bound. For the lower bound,
+choose unit representatives $u\in\M_r$ whose projective distances
+to $\widehat f$ approximate $s(f)$ to $o(R)$, and align their phases to make
+$\ip{\widehat f}{u}$ nonnegative real. Since $s=O(R)$,
+$\norm{\widehat f-u}_2=O(R)$ and hence $u=G+O_{L^2}(R)$.
+The nearest unnormalized Gaussian $g_u$ has squared $L^2$ norm $1-m^2$
+and $\norm{g_u-G}_2=O(R)$ by the defining distance and orbit
+invariance. Its Gaussian parameters are $O(R)$ close to those of
+$G$, by the local chart and its Lipschitz inverse. Choose a small
+unitary Gaussian normalization $A_u$ taking
+$g_u/\norm{g_u}_2$ to $G$. We can take a translation, a modulation,
+a short free evolution to remove the chirp, a dilation and a phase shift.
+It converges strongly to the identity. Then $A_u u/\norm{g_u}_2$
+lies in the normal slice, and is still a local maximizer.
+By Theorem \ref{thm:branch} it equals $G+b+P_r(b)$ for some
+$b\in RA_0$. Undoing the small symmetry gives
+\[
+ u=G+\tau+b+o_{L^2}(R),\qquad
+ \tau\in T_G\G,\quad \norm\tau_2=O(R).
+\]
+Indeed the normal displacement of $A_u^{-1}G$ is $O(R^2)$ by the
+Gaussian chart, $A_u^{-1}b-b=o(R)$ uniformly on the compact
+finite-dimensional unit null set by strong continuity, and the
+graph term is $O(R^2)$ by unitarity. The mass factor differs from
+one by $O(R^2)$. Projection on $K$ therefore gives
+$\norm{\widehat f-u}_2\ge\norm{v-b}_2-o(R)$.
+For the phase-aligned unit vectors the projective distance is
+$\norm{\widehat f-u}_2\sqrt{(1+\ip{\widehat f}{u})/2}$, asymptotic to the Euclidean
+distance. Taking the approximate infimum proves the result.
 \end{proof}
+
+Consider a sequence in Theorem \ref{thm:profile}.
+After Gaussian normalization write $f_n=G+v_n+w_n$.
+We may assume the liminf is finite and pass to a subsequence
+realizing it. Since $s\le g+m=O(R)$, we have $E_r=O(R^4)$.
+The bound $H_r(v)\ge H_*$ and \eqref{eq:gap} give $y=O(R^2)$, so
+$\norm w_2=O(R^2)$ and $|v|/R$ tends to $p$.
+After passing to a subsequence $v/R\to x$ with $|x|=p$.
+If $D(x)>0$, Lemma \ref{lem:metric} and \eqref{eq:rescale} give
+\[
+ \liminf \frac{E_r}{k_dR^2s^2}\ge \frac{V(x)}{D(x)^2}.
+\]
+If $D(x)=0$ (only possible at $p=1$), uniform rescaled $C^2$
+convergence near the pure circles and Taylor's formula along a shortest
+normal segment
+give $E_r\ge (4-o(1))k_dR^2 l^2+c_0y^2$.
+Use \eqref{eq:distanceupper} to conclude that the liminf is
+at least four.
+
+For $d=1,3,4$ $V/D^2=(p+1)^2$ away from $p=1$, with four
+as the radial limit there. In two dimensions put
+$u=\max(|x_+|,|x_-|)/p$ for $p>0$. The quotient to minimize is
+\[
+ \frac{(p^2-1)^2+\gamma p^4u^2(1-u^2)}
+      {p^2+1-2pu},\qquad \frac1{\sqrt2}\le u\le1.
+\]
+The numerator is concave in $u$ on this interval and the denominator
+positive affine except at $p=u=1$. Interpolation between endpoints
+shows the ratio is bounded below by the minimum of the endpoint
+ratios. At $p=1$, approaching $u=1$ angularly gives limit $\gamma>4$;
+approach to the branch has the lower bound four proved above.
+This yields precisely \eqref{eq:profile}; at $p=0$ the limiting
+ratio is one. To compare the endpoint values note
+\[
+ \begin{aligned}
+ & (p^2-1)^2+\gamma p^4/4
+ -(p+1)^2(p^2+1-\sqrt2 p)\\
+ &\hspace{20mm}=\gamma p^4/4-(2-\sqrt2)p(p+1)^2 .
+ \end{aligned}
+\]
+Thus there is a unique positive switch, since $p^3/(p+1)^2$ is
+strictly increasing. In particular at $p=1$ the balanced endpoint is
+$\gamma/[4(2-\sqrt2)]<4$. By Lemma~\ref{lem:metric}, balanced
+perturbations at this scale have $s/R\to\sqrt{2-\sqrt2}$,
+whereas the infinitesimal coefficient takes $s\to0$ at fixed $r$.
+
+To attain these lower bounds choose $x$ of norm $p$ realizing the
+indicated endpoint and take $f=G+Rx+P_r(Rx)$.
+If $D(x)>0$, the reduced limit and Lemma \ref{lem:metric} prove
+the matching upper bound. For the pure branch at $p=1$ choose
+radial perturbations $t/R\to1$ with $t\ne R$, use the exact slope
+of $g$ and the uniform radial normal Hessian as in the infinitesimal
+argument. This proves Theorem \ref{thm:profile}.
+
+\section{Change of normalization}\label{sec:norm}
+
+Let $J_*=J_r^*$, $\phi(x)=x^\sigma$ as in Corollary
+\ref{cor:normalization}, and put
+\[
+ \psi(J)=\frac{\phi(J_*)-\phi(J)}{J_*-J},\quad p_0=\psi(1)
+\]
+with continuous value at $J=J_*$. In the fixed tube $J$ stays in a
+compact positive interval. The divided difference is uniformly
+positive, Lipschitz, and decreasing in $J$ by concavity of $\phi$.
+The identity $B_\phi=p_0B_r$ gives
+\[
+ E_\phi-B_\phi s^2
+     =p_0(E_r-B_rs^2)+(\psi(J)-p_0)E_r .
+\]
+If $J\le1$ the last term is nonnegative. If $J>1$ it is at least
+$-C(J-1)E_r$. By the slice normal form,
+$1-J\ge H_r(v)\ge -CR^2|v|^2$, hence $J-1\le C'R^2g^2$.
+Also $E_r\le C s^2$: for unit data choose any approximate nearest
+unit branch-line representative with phase aligned to the datum.
+Their segment stays in an annulus of norm bounded away from zero.
+The uniform bound on the Hessian of the normalized quotient in that
+annulus and its vanishing first derivative at each branch
+maximizer give the claim by Taylor's formula and the projective distance
+formula. Take the infimum over approximate representatives.
+Thus the adverse term is at most $CR^2g^2s^2$ in absolute value,
+absorbed by the positive margin in \eqref{eq:tube} for small $\delta$.
+Thus the Gaussian also attains the sharp constant $B_\phi$.
+As $s\to0$ at fixed $r$, $E_r\le Cs^2$ yields $\psi(J)\to\phi'(J_*)$
+and hence $L_\phi=\phi'(J_*)L_r$. Consequently
+\[
+ \frac{L_\phi}{B_\phi}
+ =\frac{\phi'(J_*)}{p_0}\frac{L_r}{B_r}
+ =4+\kappa_d\delta+o(\delta),
+\]
+since $\phi'(J_*)/p_0=1+O(J_*-1)=1+O(\delta^2)$.
+
+\section{Verification of the finite calculations}\label{sec:verification}
+
+Two Lean~4 projects formalize parts of the quartic calculations
+in Section~\ref{sec:branches}.
+The one-dimensional development \cite{LeanW} checks the sharp
+algebraic quartic bound and its attainment, the Hermite moment
+inequality at levels at least four, and scalar Taylor estimates.
+The higher-dimensional development \cite{LeanF} checks the optimized
+quartic for arbitrary complex polarizations in dimension two, its two
+endpoint values, and the radial optimizations in dimensions three
+and four. The proofs in Sections~\ref{sec:reduction}--\ref{sec:profile}
+supply the analytic reduction, the identification of the coefficients
+and the estimates for distance to the symmetry orbit.
+
+The script in Section~\ref{sec:sextic} checks the sextic calculation
+in exact arithmetic. Its output fields \texttt{C}, \texttt{L} and
+\texttt{H} correspond to $a_6,b_6,h_6$, respectively. Multiplying
+\texttt{ratioCoeffR2} by $\alpha_d/(2k_d)$ gives
+\texttt{deltaCoeff}, the coefficient $\kappa_d$ in \eqref{eq:firstcorrection}.
 
 \section*{Use of AI}
-AI assistants (Antigravity / Gemini, OpenAI Codex, and Anthropic Claude) were used to
-assist with literature verification, symbolic algebra in \texttt{SymPy} for the exact
-rational and algebraic bifurcation coefficients in $d=1,2,3,4$, and manuscript drafting.
-All mathematical arguments and symbolic computations were verified by the author, who
-takes full responsibility for the content of this paper.
+AI tools (OpenAI Codex, Gemini via Antigravity and Anthropic Claude) assisted with literature
+searches, symbolic calculations, drafting and revision. The accompanying
+code provides reproducible checks of the finite calculations.
 
+\clearpage
 \begin{thebibliography}{99}
-
 \bibitem{ChristQuilodran}
 M.~Christ and R.~Quilodr\'an,
 \emph{Gaussians rarely extremize adjoint Fourier restriction inequalities for paraboloids},
 Proc.\ Amer.\ Math.\ Soc.\ \textbf{142} (2014), 887--896.
 
-\bibitem{Fei2026}
+\bibitem{Fei}
 F.~D.~Fei,
-\emph{Quartic Gaussian stability at four Strichartz thresholds},
-preprint (21 December 2026).
+\emph{Quartic local stability at four Gaussian Schr\"odinger Strichartz
+thresholds}, December 2026, public preprint and exact coefficient replay,
+\href{https://github.com/felixfei-research/Research/tree/main/mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds}{GitHub}.
 
 \bibitem{Foschi}
 D.~Foschi,
@@ -605,11 +1421,20 @@ D.~Hundertmark and V.~Zharnitsky,
 \emph{On sharp Strichartz inequalities in low dimensions},
 Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2006}, Art.\ ID 34080.
 
-\bibitem{Wrona2026}
+\bibitem{Pinho}
+R.~Pinho, \emph{Gaussians are not local maximizers of the endpoint Strichartz inequality in dimension five},
+\href{https://github.com/rpinho/math-certificates/tree/833c61ba74cdfb54dbfd3775c2582b0a350780a7/friends/oliveira-e-silva/d5-keel-tao-endpoint}{note and exact checker}, November 2026.
+
+\bibitem{WronaThreshold}
 R.~Wrona,
 \emph{Quartic Gaussian stability at the mixed-norm Strichartz thresholds in dimensions one and two},
-preprint (17 December 2026).
+manuscript (17 December 2026).
+
+\bibitem{LeanF}
+F.~D.~Fei, \href{https://github.com/felixfei-research/Research/tree/main/mathematics/analysis/schrodinger-strichartz-gaussian-all-five-thresholds/lean}{\emph{Gaussian Strichartz quartics in dimensions 2, 3, and 4}}, Lean~4.24.0.
+
+\bibitem{LeanW}
+R.~Wrona, \href{https://github.com/rafalwronapl/strichartz-threshold-lean}{\emph{One-dimensional Strichartz threshold}}, Lean~4.30.0.
 
 \end{thebibliography}
-
 \end{document}
